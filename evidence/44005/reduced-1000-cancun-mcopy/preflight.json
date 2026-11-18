@@ -1,0 +1,48 @@
+{
+  "atUtc": "2026-11-27T16:54:09Z",
+  "network": "testnet",
+  "chainId": 44005,
+  "scale": "reduced ÷1000",
+  "feePerGasWei": "1000000001",
+  "vaultFunding": "920500",
+  "vaultBalance": "0",
+  "roles": {
+    "operator": {
+      "address": "0x6ce6f6B8c62C2370D2730b1b19B406B325BF27bd",
+      "txs": 14,
+      "gasNeedWei": "10550000010550000",
+      "gasHaveWei": "1000000000000000000",
+      "tokenNeed": "920500",
+      "tokenHave": "5000000"
+    },
+    "agent": {
+      "address": "0x621B7CaFfE7773Dc7Cd6daB596F2a7f21954FF16",
+      "txs": 15,
+      "gasNeedWei": "4500000004500000",
+      "gasHaveWei": "0",
+      "tokenNeed": "0",
+      "tokenHave": "0"
+    },
+    "supplier": {
+      "address": "0x18Cd86932f4B16825B7E7073A7E63dE46d66930e",
+      "txs": 1,
+      "gasNeedWei": "200000000200000",
+      "gasHaveWei": "0",
+      "tokenNeed": "0",
+      "tokenHave": "0"
+    },
+    "provider": {
+      "address": "0x4474DE2FcA6878b0EBd4BAF56021329292b209f4",
+      "txs": 1,
+      "gasNeedWei": "200000000200000",
+      "gasHaveWei": "0",
+      "tokenNeed": "0",
+      "tokenHave": "0"
+    }
+  },
+  "problems": [
+    "agent 0x621B7CaFfE7773Dc7Cd6daB596F2a7f21954FF16 is short of 0.0045000000045 tQDAY (4500000004500000 wei) for gas",
+    "supplier 0x18Cd86932f4B16825B7E7073A7E63dE46d66930e is short of 0.0002000000002 tQDAY (200000000200000 wei) for gas",
+    "provider 0x4474DE2FcA6878b0EBd4BAF56021329292b209f4 is short of 0.0002000000002 tQDAY (200000000200000 wei) for gas"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@agentcard/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentCard payer agent: advisory extraction, reconciliation against the signed invoice, simulate, payInvoice.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agentcard-agent": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "agent": "node --env-file-if-exists=../.env --import tsx src/cli.ts",
+    "serve": "node --env-file-if-exists=../.env --import tsx src/cli.ts serve"
+  },
+  "dependencies": {
+    "@agentcard/sdk": "0.1.0",
+    "@hono/node-server": "^1.19.9",
+    "hono": "^4.11.0",
+    "viem": "^2.38.0"
+  }
+}

@@ -1,0 +1,100 @@
+# AgentCard : passerelle MeterPay, agent payeur, interface web (+ anvil local optionnel).
+#
+#   docker compose build
+#   docker compose up -d gateway agent web                 # testnet QDay (variables lues dans .env)
+#   docker compose --profile local up -d                   # + anvil local (voir docs/docker.md)
+#
+# Les secrets (AGENT_PRIVATE_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY...) ne sont jamais copiés dans les images :
+# ils sont injectés à l'exécution depuis le fichier AGENTCARD_ENV_FILE (par défaut .env).
+name: agentcard
+
+x-runtime-env: &runtime-env
+  env_file:
+    - path: ${AGENTCARD_ENV_FILE:-.env}
+      required: false
+
+services:
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:${FOUNDRY_TAG:-v1.9.0}
+    profiles: ["local"]
+    entrypoint: ["anvil"]
+    command: ["--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337"]
+    ports:
+      - "${ANVIL_BIND:-127.0.0.1}:${ANVIL_PORT:-8545}:8545"
+    healthcheck:
+      test: ["CMD", "cast", "block-number", "--rpc-url", "http://127.0.0.1:8545"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  gateway:
+    <<: *runtime-env
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    image: agentcard/gateway:${AGENTCARD_TAG:-local}
+    init: true
+    environment:
+      # Valeurs propres au conteneur : priment sur le fichier d'environnement.
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_PORT: ${GATEWAY_PORT:-8402}
+      GATEWAY_DB_PATH: /data/meterpay.sqlite
+      GATEWAY_RATES_CACHE_PATH: /data/rates-cache.json
+    ports:
+      - "${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_PORT:-8402}:${GATEWAY_PORT:-8402}"
+    volumes:
+      - gateway-data:/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+
+  agent:
+    <<: *runtime-env
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    image: agentcard/agent:${AGENTCARD_TAG:-local}
+    init: true
+    environment:
+      AGENT_HOST: 0.0.0.0
+      AGENT_PORT: ${AGENT_PORT:-8403}
+      AGENT_DATA_DIR: /data
+    ports:
+      # L'API agent signe des transactions : exposée sur 127.0.0.1 uniquement par défaut.
+      - "${AGENT_BIND:-127.0.0.1}:${AGENT_PORT:-8403}:${AGENT_PORT:-8403}"
+    volumes:
+      - agent-data:/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      # Variables publiques compilées dans le bundle (lues dans .env ou l'environnement du shell).
+      args:
+        VITE_CHAIN_ID: ${VITE_CHAIN_ID:-44005}
+        VITE_RPC_URL: ${VITE_RPC_URL:-https://rpc-test.qday.info}
+        VITE_EXPLORER_URL: ${VITE_EXPLORER_URL:-}
+        VITE_VAULT_ADDRESS: ${VITE_VAULT_ADDRESS:-}
+        VITE_SUPPLIER_REGISTRY: ${VITE_SUPPLIER_REGISTRY:-}
+        VITE_INVOICE_REGISTRY: ${VITE_INVOICE_REGISTRY:-}
+        VITE_SERVICE_REGISTRY: ${VITE_SERVICE_REGISTRY:-}
+        VITE_TUSD8: ${VITE_TUSD8:-0x456569838f1d43009A91ebA4263147Afd7233483}
+        VITE_FROM_BLOCK: ${VITE_FROM_BLOCK:-0}
+        VITE_GATEWAY_URL: ${VITE_GATEWAY_URL:-}
+        VITE_AGENT_API_URL: ${VITE_AGENT_API_URL:-}
+        VITE_DEFAULT_CARD_ID: ${VITE_DEFAULT_CARD_ID:-1}
+        VITE_DEFAULT_SERVICE_ID: ${VITE_DEFAULT_SERVICE_ID:-1}
+    image: agentcard/web:${AGENTCARD_TAG:-local}
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+
+volumes:
+  gateway-data:
+  agent-data:

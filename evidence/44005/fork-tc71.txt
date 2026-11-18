@@ -1,0 +1,13 @@
+# T-C-71 — fork of QDay Aevum Testnet 44005 (local EVM fork, nothing broadcast)
+Run at: 2026-11-27T16:20:51Z
+Command (from contracts/):
+  FORK_RPC=https://rpc-test.qday.info FORK_BLOCK=4272658 TUSD8_ADDRESS=0x456569838f1d43009A91ebA4263147Afd7233483 TUSD8_HOLDER=0x94ef5dB164e7BBf4149e298c5588C035Ea8E9C05 forge test --match-contract Tusd8ForkTest -vvv
+Holder chosen from the explorer holders list (impersonated only inside the local fork).
+
+No files changed, compilation skipped
+
+Ran 1 test for test/fork/Tusd8Fork.t.sol:Tusd8ForkTest
+[PASS] test_TC71_RealTusd8TransferAndPayment() (gas: 7579009)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 5.16s (5.15s CPU time)
+
+Ran 1 test suite in 5.16s (5.16s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

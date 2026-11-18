@@ -1,0 +1,19 @@
+{
+  "schema": "agentcard.invoice.v1",
+  "chainId": 31337,
+  "invoiceRegistry": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+  "invoice": {
+    "supplierId": "1",
+    "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "amount": "320000000",
+    "payerVault": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "reference": "FAC-2026-0320",
+    "referenceHash": "0x6cb871a6ce0108bcf14216d294f245f554ed33907467ee18d6af04c009c58141",
+    "issuedAt": "1794645541",
+    "dueAt": "1795250341",
+    "documentHash": "0x7f206891fecedf1e59d80cabaf2314ef30f67fc43c270042195e005ad4179df5"
+  },
+  "invoiceId": "0x8bf051a9cd4e7559f49622fd942f336f22d304a98dc16ab19338e2cd2d43068d",
+  "signature": "0xadf390fdc34940e2ae8c305c5af6f13a1c5f173ff41d1331f54509cf732086163511b12476bf865c70816695c425754ff66013854eedba1f485a36f57934ad0a1c"
+}

@@ -1,0 +1,102 @@
+{
+  "project": "AgentCard",
+  "phase": "preparation",
+  "cycle": 2,
+  "status": "PREPARATION_READY",
+  "submissionStatus": "NOT_SUBMITTED",
+  "updatedAtUtc": "2026-11-10T12:30:00Z",
+  "buildWindow": {
+    "opensAtUtc": "2026-11-16T06:00:00Z",
+    "closesAtUtc": "2026-12-11T08:00:00Z",
+    "demoDayUtc": "2026-12-15T06:00:00Z"
+  },
+  "network": {
+    "name": "QDay Aevum Testnet",
+    "chainId": 44005,
+    "rpc": "https://rpc-test.qday.info",
+    "explorer": "https://explorer-test.qday.info",
+    "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "tUSD8Decimals": 6,
+    "verifiedAtUtc": "2026-11-10T10:45:00Z"
+  },
+  "git": {
+    "initialized": true,
+    "branch": "main",
+    "lastCommit": "50107bd",
+    "uncommitted": ["work/agentcard/*", ".env.example"]
+  },
+  "toolchain": {
+    "foundry": "1.9.0",
+    "node": "24.16.0",
+    "pnpm": "11.13.1",
+    "docker": "29.1.3",
+    "codex": "0.166.0 (gpt-6-astra, xhigh)"
+  },
+  "testAddresses": {
+    "operator": "0x6ce6f6B8c62C2370D2730b1b19B406B325BF27bd",
+    "agent": "0x621B7CaFfE7773Dc7Cd6daB596F2a7f21954FF16",
+    "secretsFile": ".env (mode 600, ignoré par git)",
+    "faucetEligible": false,
+    "tQDAY": "0",
+    "tUSD8": "0"
+  },
+  "lots": {
+    "A": "done",
+    "B": "in_progress_no_code",
+    "C": "pending",
+    "D": "pending",
+    "E": "pending",
+    "F": "pending"
+  },
+  "tasks": [
+    {"id": "A1", "title": "Contrôle initial", "owner": "orchestrateur", "status": "done", "dependsOn": []},
+    {"id": "A2", "title": "Vérification réseau et kit", "owner": "orchestrateur", "status": "done", "dependsOn": []},
+    {"id": "A3", "title": "docs/spec-v1.md + matrice", "owner": "orchestrateur", "status": "done", "dependsOn": []},
+    {"id": "A4", "title": "docs/architecture.md v1.1", "owner": "orchestrateur + ecc:architect", "status": "done", "dependsOn": ["A3"]},
+    {"id": "A5", "title": "docs/test-scenarios.md", "owner": "orchestrateur + ecc:security-reviewer", "status": "done", "dependsOn": ["A4"]},
+    {"id": "A6", "title": "Maquettes, mandat Codex, README", "owner": "orchestrateur", "status": "done", "dependsOn": ["A4"]},
+    {"id": "A7", "title": "Fichiers d'état", "owner": "orchestrateur", "status": "done", "dependsOn": []},
+    {"id": "A8", "title": "git init + premier commit", "owner": "orchestrateur", "status": "done", "dependsOn": ["A7"], "evidence": "E-020"},
+    {"id": "A9", "title": "Avance hors code sur B1 : Foundry, clés, .env.example, éligibilité faucet", "owner": "orchestrateur", "status": "done", "dependsOn": ["A8"], "evidence": "E-019,E-021,E-022"},
+    {"id": "B1", "title": "Squelette pnpm/foundry.toml + fonds de test", "owner": "orchestrateur", "status": "blocked", "dependsOn": ["A9"], "blockedBy": ["K-002", "K-003"], "notBeforeUtc": "2026-11-16T06:00:00Z"},
+    {"id": "B2", "title": "AgentVault", "owner": "codex", "status": "pending", "dependsOn": ["B1"]},
+    {"id": "B3", "title": "SupplierRegistry + InvoiceRegistry", "owner": "codex", "status": "pending", "dependsOn": ["B2"]},
+    {"id": "B4", "title": "Tests Foundry, invariants, scénarios", "owner": "codex", "status": "pending", "dependsOn": ["B3"]},
+    {"id": "B5", "title": "Revue sécurité + tests adverses contrats", "owner": "agent-revue", "status": "pending", "dependsOn": ["B4"]},
+    {"id": "B6", "title": "Déploiement 44005 + paiement 320", "owner": "codex+orchestrateur", "status": "pending", "dependsOn": ["B5"], "blockedBy": ["K-003"]},
+    {"id": "C1", "title": "Extraction et rapprochement", "owner": "agent-backend", "status": "pending", "dependsOn": ["B1"]},
+    {"id": "C2", "title": "SDK InvoicePay", "owner": "agent-backend", "status": "pending", "dependsOn": ["B6"]},
+    {"id": "C3", "title": "Web : squelette + Fournisseur", "owner": "agent-frontend", "status": "pending", "dependsOn": ["B1"]},
+    {"id": "C4", "title": "Web : Opérateur", "owner": "agent-frontend", "status": "pending", "dependsOn": ["C2", "C3"]},
+    {"id": "C5", "title": "Boucle agent payeur", "owner": "agent-backend", "status": "pending", "dependsOn": ["C1", "C2"]},
+    {"id": "C6", "title": "Tests adverses InvoicePay", "owner": "agent-revue", "status": "pending", "dependsOn": ["C5"]},
+    {"id": "C7", "title": "Scénario S-01 sur testnet", "owner": "orchestrateur", "status": "pending", "dependsOn": ["C6"]},
+    {"id": "D1", "title": "ServiceRegistry + payMetered", "owner": "codex", "status": "pending", "dependsOn": ["B6"]},
+    {"id": "D2", "title": "Passerelle MeterPay", "owner": "agent-backend", "status": "pending", "dependsOn": ["D1"]},
+    {"id": "D3", "title": "Redéploiement complet", "owner": "codex+orchestrateur", "status": "pending", "dependsOn": ["D1"]},
+    {"id": "D4", "title": "SDK MeterPay + cartes + npm pack", "owner": "agent-backend", "status": "pending", "dependsOn": ["D2", "D3"]},
+    {"id": "D5", "title": "Exemple dix requêtes", "owner": "agent-backend", "status": "pending", "dependsOn": ["D4"]},
+    {"id": "D6", "title": "Tests adverses MeterPay", "owner": "agent-revue", "status": "pending", "dependsOn": ["D5"]},
+    {"id": "D7", "title": "Tableau de bord fournisseur d'API", "owner": "agent-frontend", "status": "pending", "dependsOn": ["D3"]},
+    {"id": "E1", "title": "États, libellés, responsive", "owner": "agent-frontend", "status": "pending", "dependsOn": ["C4"]},
+    {"id": "E2", "title": "Lint, typecheck, build, CI", "owner": "agent-backend", "status": "pending", "dependsOn": ["D5"]},
+    {"id": "E3", "title": "Révocation testnet + tx forcée", "owner": "agent-revue", "status": "pending", "dependsOn": ["D3"]},
+    {"id": "E4", "title": "Corrections des constats", "owner": "par périmètre", "status": "pending", "dependsOn": ["E3", "D6"]},
+    {"id": "E5", "title": "Parcours navigateur réel", "owner": "agent-revue", "status": "pending", "dependsOn": ["E1", "E4"]},
+    {"id": "F1", "title": "README reproductible", "owner": "agent-doc", "status": "pending", "dependsOn": ["E4"]},
+    {"id": "F2", "title": "Docker compose", "owner": "agent-backend", "status": "pending", "dependsOn": ["E4"]},
+    {"id": "F3", "title": "Démo web hébergée", "owner": "agent-frontend", "status": "pending", "dependsOn": ["E5"]},
+    {"id": "F4", "title": "Vérification explorer ou repli", "owner": "codex", "status": "pending", "dependsOn": ["D3"]},
+    {"id": "F5", "title": "Vidéo réelle 3-5 min", "owner": "agent-doc+équipe", "status": "pending", "dependsOn": ["E5", "F3"]},
+    {"id": "F6", "title": "Dépôt public sans secrets", "owner": "agent-revue", "status": "pending", "dependsOn": ["F1", "F2"]},
+    {"id": "F7", "title": "Dossier DoraHacks", "owner": "agent-doc", "status": "pending", "dependsOn": ["F5", "F6"]}
+  ],
+  "activeAgents": [],
+  "blockers": [
+    {"id": "K-001", "type": "user_confirmation", "description": "git init et premier commit", "since": "2026-11-10T11:30:00Z", "resolvedAt": "2026-11-10T12:12:00Z", "resolution": "validé par l'utilisateur, commit 50107bd"},
+    {"id": "K-002", "type": "calendar", "description": "Aucun code avant le 2026-11-16 06:00 UTC (règle du concours)", "since": "2026-11-10T09:42:00Z"},
+    {"id": "K-003", "type": "external", "description": "Fonds de test : faucet réservé aux adresses avec solde Ethereum mainnet, 1 tUSD8 par demande ; scénario à 920 tUSD8 ; décision utilisateur attendue (dotation organisateurs et/ou repli ×1/100)", "since": "2026-11-10T12:22:00Z", "evidence": "E-018,E-022"},
+    {"id": "K-004", "type": "user_confirmation", "description": "Commit des mises à jour d'état et de .env.example (plan Git à valider)", "since": "2026-11-10T12:30:00Z"}
+  ],
+  "nextAction": "Attendre la décision de l'utilisateur sur K-003 et K-004 ; le 2026-11-16 à 06:00 UTC : B1 (squelette, fonds) puis Codex sur B2 dans un worktree ; voir HANDOFF.md"
+}

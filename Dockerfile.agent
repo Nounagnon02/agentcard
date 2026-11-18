@@ -1,0 +1,57 @@
+# syntax=docker/dockerfile:1
+# Agent payeur (agent/) : API HTTP "serve" par défaut, CLI disponible (check, pay, resume, approvals).
+ARG NODE_IMAGE=node:24-alpine
+
+# --- 1. Build : SDK (dist) puis agent ----------------------------------------
+FROM ${NODE_IMAGE} AS build
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY sdk/package.json sdk/
+COPY agent/package.json agent/
+COPY gateway/package.json gateway/
+COPY web/package.json web/
+# --ignore-scripts : le "prepare" du SDK compilerait avant que les sources soient copiées.
+RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts --no-audit --no-fund
+COPY sdk/ sdk/
+COPY agent/ agent/
+RUN npm run build -w @agentcard/sdk && npm run build -w @agentcard/agent
+
+# --- 2. Dépendances de production uniquement --------------------------------
+FROM ${NODE_IMAGE} AS prod-deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY sdk/package.json sdk/
+COPY agent/package.json agent/
+COPY gateway/package.json gateway/
+COPY web/package.json web/
+# typescript n'est qu'un pair optionnel (types) de viem/abitype : inutile à l'exécution.
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --omit=dev --ignore-scripts --no-audit --no-fund -w @agentcard/agent \
+    && rm -rf node_modules/typescript node_modules/.bin/tsc node_modules/.bin/tsserver
+
+# --- 3. Image d'exécution ----------------------------------------------------
+FROM ${NODE_IMAGE} AS runtime
+ENV NODE_ENV=production \
+    AGENT_HOST=0.0.0.0 \
+    AGENT_PORT=8403 \
+    AGENT_DATA_DIR=/data
+WORKDIR /app
+# npm/yarn ne servent pas à l'exécution : retirés pour réduire la surface d'attaque.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+      /usr/local/lib/node_modules/corepack /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
+# Code en lecture seule (root), seul /data (journal.jsonl, approvals.json) est inscriptible par "node".
+RUN mkdir -p /data && chown node:node /data
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY package.json ./
+COPY sdk/package.json sdk/
+COPY --from=build /app/sdk/dist sdk/dist
+COPY agent/package.json agent/
+COPY --from=build /app/agent/dist agent/dist
+USER node
+WORKDIR /app/agent
+VOLUME ["/data"]
+EXPOSE 8403
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.AGENT_PORT||8403)+'/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+ENTRYPOINT ["node", "dist/cli.js"]
+CMD ["serve"]

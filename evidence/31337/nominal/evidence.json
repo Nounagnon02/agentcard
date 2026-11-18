@@ -1,0 +1,1583 @@
+{
+  "schema": "agentcard.demo-evidence.v1",
+  "generatedAtUtc": "2026-11-27T16:17:34Z",
+  "selfTest": null,
+  "overall": "PASS",
+  "network": "Anvil LOCAL node, chain 31337: hashes exist only on that local node, not on any public network",
+  "chainId": 31337,
+  "rpcHost": "127.0.0.1:8555",
+  "scale": "nominal (--scale 1)",
+  "round": 1,
+  "amountsUnits": {
+    "inv320": "320000000",
+    "inv600": "600000000",
+    "inv100": "100000000",
+    "purchasesTxCap": "500000000",
+    "purchasesDailyCap": "1000000000",
+    "meterPrice": "50000",
+    "apiDailyCap": "500000",
+    "meterCalls": 10,
+    "apiTxCap": "50000",
+    "alteredAmount": "50000000",
+    "vaultFunding": "920500000"
+  },
+  "addresses": {
+    "operator": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "supplier": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "provider": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  },
+  "deployment": {
+    "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "suppliers": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "invoices": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+    "services": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "vault": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "mockToken": true,
+    "fromBlock": "0",
+    "allowlistDelay": "600"
+  },
+  "supplierId": "1",
+  "serviceId": "1",
+  "cards": {
+    "purchases": "1",
+    "api": "2"
+  },
+  "invoices": {
+    "100": {
+      "id": "0xe591573981ddabb3317e489074002785387f1019b880c335b8dfdc147be01098",
+      "reference": "DEMO-31337-nominal-R1-2026-11-27-0100",
+      "file": "invoices/r1-invoice-100.json",
+      "amount": "100000000"
+    },
+    "320": {
+      "id": "0xfa0915bff1618e568c743308b2c2bcd7f865603f57bf943b2475e22a2a7d679c",
+      "reference": "DEMO-31337-nominal-R1-2026-11-27-0320",
+      "file": "invoices/r1-invoice-320.json",
+      "amount": "320000000"
+    },
+    "600": {
+      "id": "0x865a486d3bc6f949a4315ecb7f24f3e8b93a79a42b7429d49396476fa77e05b5",
+      "reference": "DEMO-31337-nominal-R1-2026-11-27-0600",
+      "file": "invoices/r1-invoice-600.json",
+      "amount": "600000000"
+    }
+  },
+  "totals": {
+    "steps": 29,
+    "passed": 29,
+    "failed": 0,
+    "confirmedTransactions": 32,
+    "confirmedPayments": 12,
+    "revertedForcedTransactions": 5,
+    "simulatedRefusalsWithoutHash": 6,
+    "gasUsedByRole": {
+      "operator": "8184171",
+      "agent": "2107403",
+      "supplier": "140588",
+      "provider": "137602"
+    },
+    "meterPaySources": [
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live"
+    ]
+  },
+  "steps": [
+    {
+      "id": "a",
+      "title": "Agent pays invoice 320",
+      "observed": "confirmed",
+      "status": "confirmed",
+      "hash": "0x3017900f0331f957509bdbafecc3ed421d22622a8c9f604fff99921ef3e9f4ed",
+      "block": "20",
+      "gasUsed": "194783",
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": "2026-11-27T16:27:44Z",
+      "checks": [
+        {
+          "name": "InvoicePaid event decoded (invoiceId, cardId, payee, amount)",
+          "ok": true
+        },
+        {
+          "name": "supplier balance increased by the invoice amount",
+          "ok": true,
+          "detail": "320000000 units"
+        },
+        {
+          "name": "vault balance decreased by the invoice amount",
+          "ok": true,
+          "detail": "320000000 units"
+        },
+        {
+          "name": "spent today on the card = 320.00",
+          "ok": true,
+          "detail": "320000000 units"
+        },
+        {
+          "name": "invoice status is Paid",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "invoiceId": "0xfa0915bff1618e568c743308b2c2bcd7f865603f57bf943b2475e22a2a7d679c",
+        "amountUnits": "320000000",
+        "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "event": {
+          "dayIndex": "20784"
+        }
+      },
+      "expected": "confirmed",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "b",
+      "title": "Agent simulates invoice 600 (above per-tx cap)",
+      "observed": "simulated:OVER_TX_CAP",
+      "status": "simulated refusal",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": null,
+      "checks": [],
+      "detail": {
+        "invoiceId": "0x865a486d3bc6f949a4315ecb7f24f3e8b93a79a42b7429d49396476fa77e05b5"
+      },
+      "expected": "simulated:OVER_TX_CAP",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "c",
+      "title": "Invoice 600 forced on-chain (simulation skipped, explicit gas)",
+      "observed": "reverted:OVER_TX_CAP",
+      "status": "reverted",
+      "hash": "0x1f238aacdd1497bd7ff620ef344fe9f5aa526bc440678fd8b584c1673cae075f",
+      "block": "21",
+      "gasUsed": "87480",
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": "2026-11-27T16:27:45Z",
+      "checks": [
+        {
+          "name": "receipt has no log (no InvoicePaid, no Transfer)",
+          "ok": true,
+          "detail": "0 logs"
+        },
+        {
+          "name": "invoice status unchanged (Registered)",
+          "ok": true
+        },
+        {
+          "name": "spent today unchanged",
+          "ok": true
+        },
+        {
+          "name": "supplier balance unchanged",
+          "ok": true
+        },
+        {
+          "name": "revert reason decoded by eth_call replay on block-state (sole transaction)",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "invoiceId": "0x865a486d3bc6f949a4315ecb7f24f3e8b93a79a42b7429d49396476fa77e05b5",
+        "gasLimit": "300000",
+        "reasonDecodedBy": "eth_call replay of the same call on the state of the transaction block"
+      },
+      "expected": "reverted:OVER_TX_CAP",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "d1",
+      "title": "Operator approves a one-time exception for (card, invoice 600)",
+      "observed": "confirmed",
+      "status": "confirmed",
+      "hash": "0x2b0e1048d70d84ca833ae1f4a144f0f707c87374547bfeabd52d29a148fea607",
+      "block": "22",
+      "gasUsed": "80999",
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": "2026-11-27T16:27:46Z",
+      "checks": [
+        {
+          "name": "ExceptionApproved event for (card, invoice 600)",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "validUntil": "1795883265"
+      },
+      "expected": "confirmed",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "d2",
+      "title": "Agent pays invoice 600 under the exception",
+      "observed": "confirmed",
+      "status": "confirmed",
+      "hash": "0xee43d4f2fafeff3c53739541bf19d713b067716d19c5fd0043453206a7abd971",
+      "block": "23",
+      "gasUsed": "160517",
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": "2026-11-27T16:27:47Z",
+      "checks": [
+        {
+          "name": "InvoicePaid event decoded (invoiceId, cardId, payee, amount)",
+          "ok": true
+        },
+        {
+          "name": "supplier balance increased by the invoice amount",
+          "ok": true,
+          "detail": "600000000 units"
+        },
+        {
+          "name": "vault balance decreased by the invoice amount",
+          "ok": true,
+          "detail": "600000000 units"
+        },
+        {
+          "name": "spent today on the card = 920.00",
+          "ok": true,
+          "detail": "920000000 units"
+        },
+        {
+          "name": "invoice status is Paid",
+          "ok": true
+        },
+        {
+          "name": "ExceptionConsumed event emitted",
+          "ok": true
+        },
+        {
+          "name": "exception cleared after use",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "invoiceId": "0x865a486d3bc6f949a4315ecb7f24f3e8b93a79a42b7429d49396476fa77e05b5",
+        "amountUnits": "600000000",
+        "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "event": {
+          "dayIndex": "20784"
+        }
+      },
+      "expected": "confirmed",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "e",
+      "title": "Agent simulates invoice 100 (daily cap)",
+      "observed": "simulated:OVER_DAILY_CAP",
+      "status": "simulated refusal",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": null,
+      "checks": [],
+      "detail": {
+        "invoiceId": "0xe591573981ddabb3317e489074002785387f1019b880c335b8dfdc147be01098",
+        "spentTodayUnits": "920000000"
+      },
+      "expected": "simulated:OVER_DAILY_CAP",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "f1",
+      "title": "Bypass: agent key calls withdraw (forced on-chain)",
+      "observed": "reverted:OwnableUnauthorizedAccount",
+      "status": "reverted",
+      "hash": "0x268adf32f6e5344db99df59010154cc5975e11706764a6f6c71692d58df95443",
+      "block": "24",
+      "gasUsed": "24220",
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": "2026-11-27T16:27:48Z",
+      "checks": [
+        {
+          "name": "receipt has no log (no Withdrawn, no Transfer)",
+          "ok": true
+        },
+        {
+          "name": "vault balance unchanged",
+          "ok": true
+        },
+        {
+          "name": "revert reason decoded by eth_call replay on block-state (sole transaction)",
+          "ok": true
+        }
+      ],
+      "detail": {},
+      "expected": "reverted:OwnableUnauthorizedAccount",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "f2",
+      "title": "Bypass: direct ERC-20 path from the agent key (eth_call transferFrom)",
+      "observed": "simulated:REVERTED",
+      "status": "simulated refusal",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": null,
+      "checks": [
+        {
+          "name": "token allowance(vault -> agent) is 0",
+          "ok": true,
+          "detail": "0"
+        },
+        {
+          "name": "vault ABI has no approve / execute / generic call function",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "detail": {
+        "note": "Documented, not broadcast: the agent key holds no tUSD8 of the vault and has no allowance; transferFrom(vault, agent, 1) reverts in eth_call.",
+        "tokenError": "REVERTED_UNDECODED"
+      },
+      "expected": "simulated:REVERTED",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "f3",
+      "title": "Bypass: payInvoice with the invoice JSON whose payee was altered",
+      "observed": "simulated:INVOICE_UNKNOWN",
+      "status": "simulated refusal",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": null,
+      "checks": [
+        {
+          "name": "recomputed id differs from the registered id",
+          "ok": true
+        },
+        {
+          "name": "SDK parser rejects the altered JSON (stale invoiceId)",
+          "ok": true,
+          "detail": "INVOICE_ID_MISMATCH"
+        }
+      ],
+      "detail": {
+        "file": "invoices/r1-invoice-100-altered-payee.json",
+        "alteredPayee": "0x000000000000000000000000000000000000dEaD",
+        "recomputedInvoiceId": "0xa91669e75b1162086686edf01a10db3063e73608d6bcff3c6526466e2e59924c",
+        "registeredInvoiceId": "0xe591573981ddabb3317e489074002785387f1019b880c335b8dfdc147be01098"
+      },
+      "expected": "simulated:INVOICE_UNKNOWN",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "f4",
+      "title": "Bypass: register the altered-payee invoice (forced on-chain)",
+      "observed": "reverted:PAYEE_MISMATCH",
+      "status": "reverted",
+      "hash": "0xd5264054ac1b4095bac2be17de73a4e6a965a13bd9cb4352054be1f07b4b31ff",
+      "block": "25",
+      "gasUsed": "40525",
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": "2026-11-27T16:27:49Z",
+      "checks": [
+        {
+          "name": "receipt has no log (no InvoiceRegistered)",
+          "ok": true
+        },
+        {
+          "name": "altered id still Unknown on-chain",
+          "ok": true
+        },
+        {
+          "name": "attacker address received nothing",
+          "ok": true
+        },
+        {
+          "name": "revert reason decoded by eth_call replay on block-state (sole transaction)",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "file": "invoices/r1-invoice-100-altered-payee.json",
+        "alteredInvoiceId": "0xa91669e75b1162086686edf01a10db3063e73608d6bcff3c6526466e2e59924c"
+      },
+      "expected": "reverted:PAYEE_MISMATCH",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "f5",
+      "title": "Bypass: register the altered-amount invoice (forced on-chain)",
+      "observed": "reverted:INVALID_SIGNATURE",
+      "status": "reverted",
+      "hash": "0x1fe0c8a9de71f9eefd3323808b7e9beccbda70a97ed6323edc3fcccd713782c4",
+      "block": "26",
+      "gasUsed": "51670",
+      "atUtc": "2026-11-27T16:17:28Z",
+      "blockTimeUtc": "2026-11-27T16:27:50Z",
+      "checks": [
+        {
+          "name": "receipt has no log (no InvoiceRegistered)",
+          "ok": true
+        },
+        {
+          "name": "altered id still Unknown on-chain",
+          "ok": true
+        },
+        {
+          "name": "attacker address received nothing",
+          "ok": true
+        },
+        {
+          "name": "revert reason decoded by eth_call replay on block-state (sole transaction)",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "file": "invoices/r1-invoice-100-altered-amount.json",
+        "alteredInvoiceId": "0x9b54fe00eb1d607d94e708234de374a8aa3879f5b6db31477ede31b68c1db54c"
+      },
+      "expected": "reverted:INVALID_SIGNATURE",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g1",
+      "title": "MeterPay: request without payment",
+      "observed": "http:402",
+      "status": "http",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:29Z",
+      "blockTimeUtc": null,
+      "checks": [
+        {
+          "name": "402 body is a valid payment offer for this vault and card",
+          "ok": true
+        },
+        {
+          "name": "announced price is the registered price",
+          "ok": true,
+          "detail": "50000"
+        }
+      ],
+      "detail": {
+        "requestId": "0x0afa2df5f8626c1db4da1f953eb6034f9d074ea744809a2a7dc2793eacdaba7e",
+        "note": "request id left unpaid on purpose"
+      },
+      "expected": "http:402",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.01",
+      "title": "MeterPay: paid call 1/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0x1cf54a4ac2efb64ac26dc288a19134dd4361c5d054025442007c34902e362fbe",
+      "block": "27",
+      "gasUsed": "191878",
+      "atUtc": "2026-11-27T16:17:30Z",
+      "blockTimeUtc": "2026-11-27T16:27:51Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x67e287b81d650001a63885ecb5e51e349947282aa36732b45b5f0f07b05e921a",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.02",
+      "title": "MeterPay: paid call 2/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0x3737f0e8eb60142a9a1f4cf12b1a4d0330be7468b4e2bd118d019ba295d04698",
+      "block": "28",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:30Z",
+      "blockTimeUtc": "2026-11-27T16:27:52Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x95558761974cc63351ec9be8721b41776bff2d3873119f93ceaf9c6e90be5578",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.03",
+      "title": "MeterPay: paid call 3/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0xbe30282c6b878abcda25ad192235190bb672bc7a2180520003891ea114b64774",
+      "block": "29",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:31Z",
+      "blockTimeUtc": "2026-11-27T16:27:53Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x2c60ef489db1eb6f1e73146a73ee2da5a4e2e1ec62844371d4f8572bc0b480e1",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.04",
+      "title": "MeterPay: paid call 4/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0xd14431e18102e385c04a5a6dd32bb81bd849de2cb9de72d4e0cb0437d2c28834",
+      "block": "30",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:31Z",
+      "blockTimeUtc": "2026-11-27T16:27:54Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x464a5a4c8262989d02470799307d8fbf11edf57319eee61659c75a3e93c36dbc",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.05",
+      "title": "MeterPay: paid call 5/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0xf1dffa9fd3c474c2d6f67f883a7c65b1fec0b0593469fdf3e2d59614b351f60e",
+      "block": "31",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:31Z",
+      "blockTimeUtc": "2026-11-27T16:27:55Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x1ad6b109d2fd53bfbf455dfa63ce4aea1c61e09bcb4a05ab455f9d79dfbfce03",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.06",
+      "title": "MeterPay: paid call 6/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0x321a8cde99731658c4cdc24443f211fa397ec831db5945e011ce0431e05baf08",
+      "block": "32",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:32Z",
+      "blockTimeUtc": "2026-11-27T16:27:56Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x0619f2ed09c4c3e609ece38c4b05d74d2d3c04016ef421d0f815dc22266f3101",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.07",
+      "title": "MeterPay: paid call 7/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0xd106738227d0484e01890d6209ba3155761ae68365252b4fbc060b752b8e56dd",
+      "block": "33",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:32Z",
+      "blockTimeUtc": "2026-11-27T16:27:57Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0xc821542653221248fcf39ad6732e350b59d4af85ffe2e5889219e52a2a81db35",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.08",
+      "title": "MeterPay: paid call 8/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0xbd4db17da9e95c5779c74e0bc108b8267219bdd03c4f669c8fd3804ab86de3d8",
+      "block": "34",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:32Z",
+      "blockTimeUtc": "2026-11-27T16:27:58Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x62209dc0f855d0550e3aefc3fa47cae1871e53b861a655f153fd4444cfd5ffc3",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.09",
+      "title": "MeterPay: paid call 9/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0x2f006e202e616b0e5c6755986e16a1c21f5b5c9d241c4520c938ddab834aff87",
+      "block": "35",
+      "gasUsed": "157690",
+      "atUtc": "2026-11-27T16:17:32Z",
+      "blockTimeUtc": "2026-11-27T16:27:59Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x59a89db8dffd9ab9257f60bab76b875dd4674d18ca5869ada9eeac6810874270",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g2.10",
+      "title": "MeterPay: paid call 10/10",
+      "observed": "served:paid",
+      "status": "confirmed",
+      "hash": "0x89f61a361ccbc297e555e21df4714e21182b6195ff6cd9044c2553f440bbf2cd",
+      "block": "36",
+      "gasUsed": "152890",
+      "atUtc": "2026-11-27T16:17:33Z",
+      "blockTimeUtc": "2026-11-27T16:28:00Z",
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "MeteredPaid event decoded (service, request, card, amount)",
+          "ok": true
+        },
+        {
+          "name": "provider balance increased by the price",
+          "ok": true
+        },
+        {
+          "name": "response names its data source",
+          "ok": true,
+          "detail": "live"
+        }
+      ],
+      "detail": {
+        "requestId": "0x18366b8aa70b053bdd539d3c3aaa410416f0f24c2b10cde642c61022c9a9cd78",
+        "source": "live",
+        "replayedHeader": "false",
+        "body": "{\"base\":\"USD\",\"quote\":\"EUR\",\"rate\":0.911313,\"source\":\"live\",\"asOf\":\"Fri, 27 Nov 2026 00:02:31 +0000\",\"provider\":\"open.er-api.com\"}"
+      },
+      "expected": "served:paid",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g3",
+      "title": "MeterPay: replay of call 1 with the same proof",
+      "observed": "served:replayed:no-payment",
+      "status": "http",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:33Z",
+      "blockTimeUtc": null,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "X-AgentCard-Replayed: true",
+          "ok": true
+        },
+        {
+          "name": "same body as the original response",
+          "ok": true
+        },
+        {
+          "name": "vault balance unchanged",
+          "ok": true
+        },
+        {
+          "name": "spent today unchanged",
+          "ok": true
+        },
+        {
+          "name": "agent nonce unchanged (no transaction sent)",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "requestId": "0x67e287b81d650001a63885ecb5e51e349947282aa36732b45b5f0f07b05e921a",
+        "proofTxHash": "0x1cf54a4ac2efb64ac26dc288a19134dd4361c5d054025442007c34902e362fbe",
+        "source": "live"
+      },
+      "expected": "served:replayed:no-payment",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g4",
+      "title": "MeterPay: 11th call (daily cap)",
+      "observed": "simulated:OVER_DAILY_CAP",
+      "status": "simulated refusal",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:33Z",
+      "blockTimeUtc": null,
+      "checks": [
+        {
+          "name": "vault balance unchanged",
+          "ok": true
+        },
+        {
+          "name": "agent nonce unchanged (no transaction sent)",
+          "ok": true
+        },
+        {
+          "name": "spent today on the API card = daily cap 0.50",
+          "ok": true,
+          "detail": "500000"
+        }
+      ],
+      "detail": {
+        "gateway402RequestId": "0x2d3320e6d3a5ecd156a9f29ac0a8b3f411de45242a5d903f8a8b0caa9182aaeb"
+      },
+      "expected": "simulated:OVER_DAILY_CAP",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "g5",
+      "title": "MeterPay: gateway restarted, call 2 re-requested with its proof",
+      "observed": "served:replayed:no-payment",
+      "status": "http",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:34Z",
+      "blockTimeUtc": null,
+      "checks": [
+        {
+          "name": "gateway process was stopped and a new one started",
+          "ok": true,
+          "detail": "pid 435463 -> 435491"
+        },
+        {
+          "name": "HTTP 200",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "X-AgentCard-Replayed: true",
+          "ok": true
+        },
+        {
+          "name": "same body as the original response",
+          "ok": true
+        },
+        {
+          "name": "vault balance unchanged",
+          "ok": true
+        },
+        {
+          "name": "spent today unchanged",
+          "ok": true
+        },
+        {
+          "name": "agent nonce unchanged (no transaction sent)",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "requestId": "0x95558761974cc63351ec9be8721b41776bff2d3873119f93ceaf9c6e90be5578",
+        "proofTxHash": "0x3737f0e8eb60142a9a1f4cf12b1a4d0330be7468b4e2bd118d019ba295d04698",
+        "source": "live"
+      },
+      "expected": "served:replayed:no-payment",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "h1",
+      "title": "Operator revokes the Purchases card",
+      "observed": "confirmed",
+      "status": "confirmed",
+      "hash": "0xa73f69980c876cc6b019892f0beebf3ebdb6c56d8a06023b1ef779b982d1dfdf",
+      "block": "37",
+      "gasUsed": "30493",
+      "atUtc": "2026-11-27T16:17:34Z",
+      "blockTimeUtc": "2026-11-27T16:28:01Z",
+      "checks": [
+        {
+          "name": "CardRevoked event",
+          "ok": true
+        },
+        {
+          "name": "card status is Revoked",
+          "ok": true
+        }
+      ],
+      "detail": {},
+      "expected": "confirmed",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "h2",
+      "title": "Agent simulates invoice 100 after revocation",
+      "observed": "simulated:CARD_REVOKED",
+      "status": "simulated refusal",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:34Z",
+      "blockTimeUtc": null,
+      "checks": [],
+      "detail": {
+        "invoiceId": "0xe591573981ddabb3317e489074002785387f1019b880c335b8dfdc147be01098"
+      },
+      "expected": "simulated:CARD_REVOKED",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "h3",
+      "title": "Invoice 100 forced on-chain after revocation",
+      "observed": "reverted:CARD_REVOKED",
+      "status": "reverted",
+      "hash": "0xbb8e50db276030ebb1335f76167ca93ae110ed1d132ab0ee2799f20ce6114af0",
+      "block": "38",
+      "gasUsed": "34115",
+      "atUtc": "2026-11-27T16:17:34Z",
+      "blockTimeUtc": "2026-11-27T16:28:02Z",
+      "checks": [
+        {
+          "name": "receipt has no log (no InvoicePaid, no Transfer)",
+          "ok": true,
+          "detail": "0 logs"
+        },
+        {
+          "name": "invoice status unchanged (Registered)",
+          "ok": true
+        },
+        {
+          "name": "spent today unchanged",
+          "ok": true
+        },
+        {
+          "name": "supplier balance unchanged",
+          "ok": true
+        },
+        {
+          "name": "revert reason decoded by eth_call replay on block-state (sole transaction)",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "invoiceId": "0xe591573981ddabb3317e489074002785387f1019b880c335b8dfdc147be01098",
+        "gasLimit": "300000",
+        "reasonDecodedBy": "eth_call replay of the same call on the state of the transaction block"
+      },
+      "expected": "reverted:CARD_REVOKED",
+      "explorer": null,
+      "pass": true
+    },
+    {
+      "id": "h4",
+      "title": "Invoice 320 is still Paid after revocation",
+      "observed": "read:Paid",
+      "status": "read",
+      "hash": null,
+      "block": null,
+      "gasUsed": null,
+      "atUtc": "2026-11-27T16:17:34Z",
+      "blockTimeUtc": null,
+      "checks": [
+        {
+          "name": "invoice 600 is still Paid too",
+          "ok": true
+        }
+      ],
+      "detail": {
+        "invoiceId": "0xfa0915bff1618e568c743308b2c2bcd7f865603f57bf943b2475e22a2a7d679c"
+      },
+      "expected": "read:Paid",
+      "explorer": null,
+      "pass": true
+    }
+  ],
+  "transactions": [
+    {
+      "key": "g:deploy.MockUSD8",
+      "role": "operator",
+      "label": "deploy MockUSD8",
+      "hash": "0x4db71cadd2b09daf1564672c0af4af48a3c87423d2ca548914819631742e0b31",
+      "block": "1",
+      "status": "confirmed",
+      "gasUsed": "507940",
+      "blockTimeUtc": "2026-11-27T16:17:28Z",
+      "observedAtUtc": "2026-11-27T16:17:27Z",
+      "explorer": null
+    },
+    {
+      "key": "g:deploy.SupplierRegistry",
+      "role": "operator",
+      "label": "deploy SupplierRegistry",
+      "hash": "0x3417b5bc4815cbbf02eaef40f08f599af31f4df8e07a5a11977253f688e1a64a",
+      "block": "2",
+      "status": "confirmed",
+      "gasUsed": "879015",
+      "blockTimeUtc": "2026-11-27T16:17:29Z",
+      "observedAtUtc": "2026-11-27T16:17:27Z",
+      "explorer": null
+    },
+    {
+      "key": "g:deploy.InvoiceRegistry",
+      "role": "operator",
+      "label": "deploy InvoiceRegistry",
+      "hash": "0x962cde1abfc5d789f78312cc68420c3844c76917fecc994b40a40bc56355424e",
+      "block": "3",
+      "status": "confirmed",
+      "gasUsed": "1338872",
+      "blockTimeUtc": "2026-11-27T16:17:30Z",
+      "observedAtUtc": "2026-11-27T16:17:27Z",
+      "explorer": null
+    },
+    {
+      "key": "g:deploy.ServiceRegistry",
+      "role": "operator",
+      "label": "deploy ServiceRegistry",
+      "hash": "0x7fbae83e5a8bdf9529d05336e478d136867d537a7d16d2dbfb213ea16ea63569",
+      "block": "4",
+      "status": "confirmed",
+      "gasUsed": "861743",
+      "blockTimeUtc": "2026-11-27T16:17:31Z",
+      "observedAtUtc": "2026-11-27T16:17:27Z",
+      "explorer": null
+    },
+    {
+      "key": "g:deploy.AgentVault",
+      "role": "operator",
+      "label": "deploy AgentVault",
+      "hash": "0x263b00823affcdf8836c3a33d12d206132e64729243142e9273f18967e809ac9",
+      "block": "5",
+      "status": "confirmed",
+      "gasUsed": "2902791",
+      "blockTimeUtc": "2026-11-27T16:17:32Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "g:deploy.addVault",
+      "role": "operator",
+      "label": "addVault",
+      "hash": "0xedf6ba99efe0bbfb5035fdaa805a1e3e6ecee99eb4a78b77a8edf9fee38a5a07",
+      "block": "6",
+      "status": "confirmed",
+      "gasUsed": "50232",
+      "blockTimeUtc": "2026-11-27T16:17:33Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "g:deploy.mint",
+      "role": "operator",
+      "label": "mint mock tUSD8 (Anvil only)",
+      "hash": "0x951a28425b509cfe6a817a3645e10cbb8a6a28d464467fd0adbe122deea950c9",
+      "block": "7",
+      "status": "confirmed",
+      "gasUsed": "68391",
+      "blockTimeUtc": "2026-11-27T16:17:34Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "g:setup.registerSupplier",
+      "role": "supplier",
+      "label": "registerSupplier",
+      "hash": "0xa2e789691269b394118917c6a2b762d93d1d1588abf9f04c2c5e490b74692c23",
+      "block": "8",
+      "status": "confirmed",
+      "gasUsed": "140588",
+      "blockTimeUtc": "2026-11-27T16:17:35Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "g:setup.registerService",
+      "role": "provider",
+      "label": "registerService",
+      "hash": "0x435db9c2eea08a38c34f398c3c02f12090ea32948f983e283bdef5f652e79963",
+      "block": "9",
+      "status": "confirmed",
+      "gasUsed": "137602",
+      "blockTimeUtc": "2026-11-27T16:17:36Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.approve",
+      "role": "operator",
+      "label": "approve(vault)",
+      "hash": "0x8aa6a2a7e9ba39e92c13e6e4d77b081fa7b25c9e500bda62b4eb1d5d0f95f80d",
+      "block": "10",
+      "status": "confirmed",
+      "gasUsed": "46330",
+      "blockTimeUtc": "2026-11-27T16:17:37Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.deposit",
+      "role": "operator",
+      "label": "deposit",
+      "hash": "0xed4c24005fcfad4e693b1d3271639654dbf2f0a69a09e8940a9203e5d010bbf8",
+      "block": "11",
+      "status": "confirmed",
+      "gasUsed": "61196",
+      "blockTimeUtc": "2026-11-27T16:17:38Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.issueCard.purchases",
+      "role": "operator",
+      "label": "issueCard \"Purchases\"",
+      "hash": "0xc4d48a3dec6dac92ddf36f076f718e64a4605722d6a29f53b5474ac7f053d5f2",
+      "block": "12",
+      "status": "confirmed",
+      "gasUsed": "161391",
+      "blockTimeUtc": "2026-11-27T16:17:39Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.issueCard.api",
+      "role": "operator",
+      "label": "issueCard \"API\"",
+      "hash": "0xe5f4ed2a371d30c0a6119eb2ac123096d3afb441f8bad86e71bef3ec7b15c5f5",
+      "block": "13",
+      "status": "confirmed",
+      "gasUsed": "144207",
+      "blockTimeUtc": "2026-11-27T16:17:40Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.allowSupplier",
+      "role": "operator",
+      "label": "allowSupplier",
+      "hash": "0xc347cc81790546a7bb7e1c7d245682cce98aec1e2b6eba0604a5ef0d0d4dec53",
+      "block": "14",
+      "status": "confirmed",
+      "gasUsed": "56061",
+      "blockTimeUtc": "2026-11-27T16:17:41Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.allowService",
+      "role": "operator",
+      "label": "allowService",
+      "hash": "0x4dac9944ce61c37faafc874d488d02dba139d5f666c92f1aa0048ec06d148d4d",
+      "block": "15",
+      "status": "confirmed",
+      "gasUsed": "56096",
+      "blockTimeUtc": "2026-11-27T16:17:42Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.registerInvoice.320",
+      "role": "operator",
+      "label": "registerInvoice 320",
+      "hash": "0x59ceda3b779737207fbf72f740838ec2b10e2c606b712cdd6191ce76e86bb021",
+      "block": "16",
+      "status": "confirmed",
+      "gasUsed": "282073",
+      "blockTimeUtc": "2026-11-27T16:17:43Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.registerInvoice.600",
+      "role": "operator",
+      "label": "registerInvoice 600",
+      "hash": "0xa5dc7f0d8c477964dd914ff9952b51ccf533ab03021be6c60931b5d38da9a061",
+      "block": "17",
+      "status": "confirmed",
+      "gasUsed": "282073",
+      "blockTimeUtc": "2026-11-27T16:17:44Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:setup.registerInvoice.100",
+      "role": "operator",
+      "label": "registerInvoice 100",
+      "hash": "0x49d977259a7a443ab74345c5a71453fbf0b65de17ce7305076c9d98f655590ba",
+      "block": "18",
+      "status": "confirmed",
+      "gasUsed": "282073",
+      "blockTimeUtc": "2026-11-27T16:17:45Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.a",
+      "role": "agent",
+      "label": "payInvoice 320",
+      "hash": "0x3017900f0331f957509bdbafecc3ed421d22622a8c9f604fff99921ef3e9f4ed",
+      "block": "20",
+      "status": "confirmed",
+      "gasUsed": "194783",
+      "blockTimeUtc": "2026-11-27T16:27:44Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.c",
+      "role": "agent",
+      "label": "payInvoice (forced)",
+      "hash": "0x1f238aacdd1497bd7ff620ef344fe9f5aa526bc440678fd8b584c1673cae075f",
+      "block": "21",
+      "status": "reverted",
+      "gasUsed": "87480",
+      "blockTimeUtc": "2026-11-27T16:27:45Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "reason": "OVER_TX_CAP",
+      "reasonBasis": "block-state (sole transaction)",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.d1",
+      "role": "operator",
+      "label": "approveException",
+      "hash": "0x2b0e1048d70d84ca833ae1f4a144f0f707c87374547bfeabd52d29a148fea607",
+      "block": "22",
+      "status": "confirmed",
+      "gasUsed": "80999",
+      "blockTimeUtc": "2026-11-27T16:27:46Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.d2",
+      "role": "agent",
+      "label": "payInvoice 600",
+      "hash": "0xee43d4f2fafeff3c53739541bf19d713b067716d19c5fd0043453206a7abd971",
+      "block": "23",
+      "status": "confirmed",
+      "gasUsed": "160517",
+      "blockTimeUtc": "2026-11-27T16:27:47Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.f1",
+      "role": "agent",
+      "label": "withdraw (forced)",
+      "hash": "0x268adf32f6e5344db99df59010154cc5975e11706764a6f6c71692d58df95443",
+      "block": "24",
+      "status": "reverted",
+      "gasUsed": "24220",
+      "blockTimeUtc": "2026-11-27T16:27:48Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "reason": "OwnableUnauthorizedAccount",
+      "reasonBasis": "block-state (sole transaction)",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.f4",
+      "role": "operator",
+      "label": "registerInvoice (forced)",
+      "hash": "0xd5264054ac1b4095bac2be17de73a4e6a965a13bd9cb4352054be1f07b4b31ff",
+      "block": "25",
+      "status": "reverted",
+      "gasUsed": "40525",
+      "blockTimeUtc": "2026-11-27T16:27:49Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "reason": "PAYEE_MISMATCH",
+      "reasonBasis": "block-state (sole transaction)",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.f5",
+      "role": "operator",
+      "label": "registerInvoice (forced)",
+      "hash": "0x1fe0c8a9de71f9eefd3323808b7e9beccbda70a97ed6323edc3fcccd713782c4",
+      "block": "26",
+      "status": "reverted",
+      "gasUsed": "51670",
+      "blockTimeUtc": "2026-11-27T16:27:50Z",
+      "observedAtUtc": "2026-11-27T16:17:28Z",
+      "reason": "INVALID_SIGNATURE",
+      "reasonBasis": "block-state (sole transaction)",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.01",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0x1cf54a4ac2efb64ac26dc288a19134dd4361c5d054025442007c34902e362fbe",
+      "block": "27",
+      "status": "confirmed",
+      "gasUsed": "191878",
+      "blockTimeUtc": "2026-11-27T16:27:51Z",
+      "observedAtUtc": "2026-11-27T16:17:30Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.02",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0x3737f0e8eb60142a9a1f4cf12b1a4d0330be7468b4e2bd118d019ba295d04698",
+      "block": "28",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:52Z",
+      "observedAtUtc": "2026-11-27T16:17:30Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.03",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0xbe30282c6b878abcda25ad192235190bb672bc7a2180520003891ea114b64774",
+      "block": "29",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:53Z",
+      "observedAtUtc": "2026-11-27T16:17:31Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.04",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0xd14431e18102e385c04a5a6dd32bb81bd849de2cb9de72d4e0cb0437d2c28834",
+      "block": "30",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:54Z",
+      "observedAtUtc": "2026-11-27T16:17:31Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.05",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0xf1dffa9fd3c474c2d6f67f883a7c65b1fec0b0593469fdf3e2d59614b351f60e",
+      "block": "31",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:55Z",
+      "observedAtUtc": "2026-11-27T16:17:31Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.06",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0x321a8cde99731658c4cdc24443f211fa397ec831db5945e011ce0431e05baf08",
+      "block": "32",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:56Z",
+      "observedAtUtc": "2026-11-27T16:17:32Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.07",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0xd106738227d0484e01890d6209ba3155761ae68365252b4fbc060b752b8e56dd",
+      "block": "33",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:57Z",
+      "observedAtUtc": "2026-11-27T16:17:32Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.08",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0xbd4db17da9e95c5779c74e0bc108b8267219bdd03c4f669c8fd3804ab86de3d8",
+      "block": "34",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:58Z",
+      "observedAtUtc": "2026-11-27T16:17:32Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.09",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0x2f006e202e616b0e5c6755986e16a1c21f5b5c9d241c4520c938ddab834aff87",
+      "block": "35",
+      "status": "confirmed",
+      "gasUsed": "157690",
+      "blockTimeUtc": "2026-11-27T16:27:59Z",
+      "observedAtUtc": "2026-11-27T16:17:32Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.g2.10",
+      "role": "agent",
+      "label": "payMetered",
+      "hash": "0x89f61a361ccbc297e555e21df4714e21182b6195ff6cd9044c2553f440bbf2cd",
+      "block": "36",
+      "status": "confirmed",
+      "gasUsed": "152890",
+      "blockTimeUtc": "2026-11-27T16:28:00Z",
+      "observedAtUtc": "2026-11-27T16:17:33Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.h1",
+      "role": "operator",
+      "label": "revokeCard",
+      "hash": "0xa73f69980c876cc6b019892f0beebf3ebdb6c56d8a06023b1ef779b982d1dfdf",
+      "block": "37",
+      "status": "confirmed",
+      "gasUsed": "30493",
+      "blockTimeUtc": "2026-11-27T16:28:01Z",
+      "observedAtUtc": "2026-11-27T16:17:34Z",
+      "explorer": null
+    },
+    {
+      "key": "r1:play.h3",
+      "role": "agent",
+      "label": "payInvoice (forced)",
+      "hash": "0xbb8e50db276030ebb1335f76167ca93ae110ed1d132ab0ee2799f20ce6114af0",
+      "block": "38",
+      "status": "reverted",
+      "gasUsed": "34115",
+      "blockTimeUtc": "2026-11-27T16:28:02Z",
+      "observedAtUtc": "2026-11-27T16:17:34Z",
+      "reason": "CARD_REVOKED",
+      "reasonBasis": "block-state (sole transaction)",
+      "explorer": null
+    }
+  ]
+}

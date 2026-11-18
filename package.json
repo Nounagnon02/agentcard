@@ -1,0 +1,27 @@
+{
+  "name": "agentcard", "version": "0.1.0", "private": true, "type": "module",
+  "workspaces": ["sdk", "agent", "gateway", "web"],
+  "engines": {"node": ">=24.0.0"},
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:contracts": "cd contracts && forge test",
+    "dev": "npm run dev --workspace web",
+    "lint": "eslint .",
+    "abi": "node scripts/export-abis.mjs",
+    "demo:anvil": "node scripts/demo/anvil-demo.mjs --scale 1",
+    "demo:anvil:reduced": "node scripts/demo/anvil-demo.mjs --scale 0.01",
+    "demo:scenario": "node scripts/demo/run-scenario.mjs",
+    "demo:live": "bash scripts/demo/live-local.sh"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.9", "@openzeppelin/contracts": "5.4.0", "hono": "^4.11.0",
+    "react": "^19.2.0", "react-dom": "^19.2.0", "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0", "@types/node": "^24.10.0", "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0", "eslint": "^9.39.0", "typescript-eslint": "^8.48.0",
+    "playwright": "^1.56.1", "tsx": "^4.20.6", "typescript": "^5.9.3", "vite": "^7.2.0", "vitest": "^3.2.4"
+  }
+}

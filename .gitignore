@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+data/
+*.sqlite*
+*.tgz
+artifacts/local/
+playwright-report/
+test-results/
+# gateway logs of testnet demo runs may contain the RPC URL
+evidence/**/gateway.log
+# runtime files of the scenario runner gateway (SQLite, rates cache)
+evidence/**/gateway/

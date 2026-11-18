@@ -1,0 +1,190 @@
+Verified identical deployed runtime bytecode for all five src contracts, with and without optimization (metadata disabled).
+Coverage uses a temporary constructor-forwarding workaround for Forge 1.9 Solar; creation bytecode differs.
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 46 files with Solc 0.8.28
+Solc 0.8.28 finished in 655.91ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> src/ServiceRegistry.sol:74:5:
+   |
+74 |     function renounceOwnership() public override onlyOwner { revert R.RENOUNCE_DISABLED(); }
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Analysing contracts...
+Running tests...
+
+Ran 1 test for test/fork/Tusd8Fork.t.sol:Tusd8ForkTest
+[SKIP] test_TC71_RealTusd8TransferAndPayment() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 1.21ms (212.85µs CPU time)
+
+Ran 6 tests for test/Scenarios.t.sol:ScenariosTest
+[PASS] test_S01_320Then600ExceptionTotal920Refuse100() (gas: 1892461)
+[PASS] test_S02_MeterPay005TimesTenDaily050() (gas: 2183264)
+[PASS] test_S03_RevocationPreservesHistory() (gas: 1004866)
+[PASS] test_S04_TamperedInvoiceCannotRegisterOrPay() (gas: 794285)
+[PASS] test_S05_PayeeDelayCancellationThenOldInvoiceRefused() (gas: 1953118)
+[PASS] test_S06_ExceptionRevokedThenConsumed() (gas: 1119836)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 147.87ms (18.35ms CPU time)
+
+Ran 9 tests for test/TokenSafety.t.sol:TokenSafetyTest
+[PASS] test_TC19_ReentrantInvoiceTransferRollsBack() (gas: 12831730)
+[PASS] test_TC19_ReentrantMeteredTransferRollsBack() (gas: 12433965)
+[PASS] test_TC69_ReentrantDepositRollsBack() (gas: 12296553)
+[PASS] test_TC69_ReentrantWithdrawRollsBack() (gas: 12199711)
+[PASS] test_TC70_FalseDepositRollsBack() (gas: 11651597)
+[PASS] test_TC70_FalseTokenInvoiceMustRevert() (gas: 12388256)
+[PASS] test_TC70_FeeDepositRollsBack() (gas: 11842626)
+[PASS] test_TC70_FeeTokenInvoiceMustRevert() (gas: 12626960)
+[PASS] test_TC70_SenderFeeTokenInvoiceMustRevert() (gas: 12605042)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 154.46ms (23.80ms CPU time)
+
+Ran 10 tests for test/Validation.t.sol:ValidationTest
+[PASS] test_CapsAllowlistAndExceptionValidation() (gas: 1123464)
+[PASS] test_ConstructorsRejectInvalidDependencies() (gas: 202818)
+[PASS] test_DepositAndWithdrawValidation() (gas: 353333)
+[PASS] test_IssueCardValidation() (gas: 188601)
+[PASS] test_LoweringDailyCapBelowSpendBlocksUntilNextDay() (gas: 1290852)
+[PASS] test_ReasonNamesMatchEveryCode() (gas: 252672)
+[PASS] test_RegistryCancellationAndSettlementGuards() (gas: 1379936)
+[PASS] test_ServiceRegistryGuardsAndImmediatePriceDecrease() (gas: 678012)
+[PASS] test_SupplierProposalReplacementAndCancellationGuards() (gas: 609656)
+[PASS] test_TC21_MeteredAllFirstFailureCodes() (gas: 2441850)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 162.77ms (22.72ms CPU time)
+
+Ran 6 tests for test/Events.t.sol:EventsTest
+[PASS] test_TC25_ExceptionConsumedBelowCapEmitsEvent() (gas: 645849)
+[PASS] test_TC25_FundingAndPaymentEvents() (gas: 1585393)
+[PASS] test_TC25_NoPaymentEventsOnPolicyRevert() (gas: 545794)
+[PASS] test_TC25_ServiceEvents() (gas: 412400)
+[PASS] test_TC25_SupplierEvents() (gas: 579935)
+[PASS] test_TC25_VaultPolicyEvents() (gas: 502479)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 184.89ms (12.19ms CPU time)
+
+Ran 19 tests for test/Registries.t.sol:RegistriesTest
+[PASS] testFuzz_TC62_AllNineSignedFieldsAreBound(uint256) (runs: 256, μ: 859644, ~: 859495)
+[PASS] test_TC30_PayeeProposalUnauthorized() (gas: 39944)
+[PASS] test_TC31_PayeeFinalizationBoundary() (gas: 227071)
+[PASS] test_TC32_CancelPayeeAndOperatorDisallows() (gas: 212603)
+[PASS] test_TC33_SignerRotationInvalidatesOldSignatures() (gas: 613429)
+[PASS] test_TC34_SuspensionUnauthorized() (gas: 39446)
+[PASS] test_TC40_SharedViemVector() (gas: 28052)
+[PASS] test_TC40_ValidSignatureAndIndependentDigest() (gas: 386275)
+[PASS] test_TC41_WrongSignerAndMalformedSignature() (gas: 158929)
+[PASS] test_TC42_WrongChainOrRegistryDomain() (gas: 171131)
+[PASS] test_TC43_DuplicateRegistration() (gas: 402583)
+[PASS] test_TC44_MarkPaidOnlyBoundVault() (gas: 372560)
+[PASS] test_TC45_InvalidInvoiceArguments() (gas: 539415)
+[PASS] test_TC50_UnenrolledCannotRecord() (gas: 41583)
+[PASS] test_TC51_PriceChangeUnauthorized() (gas: 37643)
+[PASS] test_TC52_PaymentMetadata() (gas: 270576)
+[PASS] test_TC63_ReferenceCannotBeReissuedWithNewDueDate() (gas: 402924)
+[PASS] test_TC64_RotationInvalidatesUnpaidButPreservesPaidInvoice() (gas: 1209554)
+[PASS] test_TC73_FakeVaultInterfaceIsInsufficient() (gas: 317094)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 188.11ms (205.03ms CPU time)
+
+Ran 33 tests for test/AgentVault.t.sol:AgentVaultTest
+[PASS] testFuzz_TC68_UTCMidnight(uint32) (runs: 256, μ: 1329390, ~: 1329391)
+[PASS] test_TC01_AgentCannotWithdraw() (gas: 36700)
+[PASS] test_TC02_AllPolicyMutationsAreOwnerOnly() (gas: 345350)
+[PASS] test_TC03_NoGenericCallOrApprovalSelectors() (gas: 5211560)
+[PASS] test_TC04_WrongAgent() (gas: 402876)
+[PASS] test_TC05_ExpiredCard() (gas: 429325)
+[PASS] test_TC06_SuspendAndResume() (gas: 701259)
+[PASS] test_TC07_RevocationIsTerminal() (gas: 758663)
+[PASS] test_TC08_AllowlistDelayAndIdempotence() (gas: 1079877)
+[PASS] test_TC09_DisallowImmediatelyAndReallowRestartsDelay() (gas: 1024781)
+[PASS] test_TC10_ExceptionConsumed() (gas: 848224)
+[PASS] test_TC11_ExceptionCannotBeReused() (gas: 1456094)
+[PASS] test_TC12_ExceptionDoesNotLiftDailyCap() (gas: 1636302)
+[PASS] test_TC13_MidnightResetsDailySpend() (gas: 1328352)
+[PASS] test_TC14_CardsHaveIndependentBudgets() (gas: 1325836)
+[PASS] test_TC15_WrongVault() (gas: 4922887)
+[PASS] test_TC16_InvoiceExpired() (gas: 473099)
+[PASS] test_TC17_AlreadyPaid() (gas: 691790)
+[PASS] test_TC18_SupplierSuspendedThenResumed() (gas: 798539)
+[PASS] test_TC20_InsufficientBalanceRollsBack() (gas: 626821)
+[PASS] test_TC21_FirstFailurePriorityInvoice() (gas: 1665917)
+[PASS] test_TC21_UnknownCancelledAndDefensiveTokenCode() (gas: 858622)
+[PASS] test_TC22_RequestReplay() (gas: 339699)
+[PASS] test_TC23_SameRequestDifferentServices() (gas: 609651)
+[PASS] test_TC24_ServiceSuspendedThenResumed() (gas: 421467)
+[PASS] test_TC60_AgentCannotTransferVaultTokens() (gas: 93464)
+[PASS] test_TC61_OwnershipProtectionAndTwoStepTransfer() (gas: 152345)
+[PASS] test_TC65_ExceptionIsCardSpecific() (gas: 772412)
+[PASS] test_TC66_ExceptionConsumedBelowCapAndExpiryExclusive() (gas: 1252154)
+[PASS] test_TC67_CardDeadlineExclusive() (gas: 1183391)
+[PASS] test_TC67_InvoiceDeadlineExclusive() (gas: 980146)
+[PASS] test_TC72_PriceChangeDelayAndMaxAmount() (gas: 780137)
+[PASS] test_TC74_SameRequestTwoVaults() (gas: 5225395)
+Suite result: ok. 33 passed; 0 failed; 0 skipped; finished in 188.17ms (400.84ms CPU time)
+
+Ran 1 test for test/Invariants.t.sol:InvariantsTest
+[PASS]
+InvariantsTest invariants:
+[PASS] invariant_I01_DailyCapAtEveryPayment
+[PASS] invariant_I02_OnlyAuthorizedEffectiveBeneficiaries
+[PASS] invariant_I03_InvoicesNeverPaidTwice
+[PASS] invariant_I04_ServiceRequestNeverPaidTwice
+[PASS] invariant_I05_RevocationIsTerminal
+[PASS] invariant_I06_ExactConservationOfFunds
+ InvariantsTest invariants (runs: 64, calls: 4096, reverts: 0)
+
+╭--------------+-------------+-------+---------+----------╮
+| Contract     | Selector    | Calls | Reverts | Discards |
++=========================================================+
+| VaultHandler | advance     | 379   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | beneficiary | 387   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | deposit     | 422   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | exception   | 407   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | newCard     | 395   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | payInvoice  | 829   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | payMetered  | 449   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | policy      | 410   | 0       | 0        |
+|--------------+-------------+-------+---------+----------|
+| VaultHandler | withdraw    | 418   | 0       | 0        |
+╰--------------+-------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.91s (3.90s CPU time)
+
+Ran 8 test suites in 3.92s (4.94s CPU time): 84 tests passed, 0 failed, 1 skipped (85 total tests)
+
+╭-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------╮
+| File                                                                    | % Lines           | % Statements     | % Branches       | % Funcs          |
++======================================================================================================================================================+
+| ../node_modules/@openzeppelin/contracts/access/Ownable.sol              | 66.67% (14/21)    | 68.75% (11/16)   | 33.33% (1/3)     | 71.43% (5/7)     |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| ../node_modules/@openzeppelin/contracts/access/Ownable2Step.sol         | 84.62% (11/13)    | 90.00% (9/10)    | 0.00% (0/1)      | 80.00% (4/5)     |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| ../node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol           | 75.36% (52/69)    | 78.18% (43/55)   | 57.14% (8/14)    | 70.59% (12/17)   |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| ../node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol | 28.57% (16/56)    | 26.00% (13/50)   | 22.22% (4/18)    | 25.00% (3/12)    |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| ../node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol       | 84.62% (11/13)    | 77.78% (7/9)     | 100.00% (1/1)    | 80.00% (4/5)     |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| ../node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol    | 35.71% (15/42)    | 35.71% (15/42)   | 18.18% (2/11)    | 28.57% (2/7)     |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| ../node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol   | 72.73% (16/22)    | 77.27% (17/22)   | 100.00% (2/2)    | 57.14% (4/7)     |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| script/Deploy.s.sol                                                     | 0.00% (0/28)      | 0.00% (0/37)     | 0.00% (0/1)      | 0.00% (0/2)      |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| src/AgentVault.sol                                                      | 100.00% (171/171) | 99.19% (246/248) | 95.35% (41/43)   | 100.00% (37/37)  |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| src/InvoiceRegistry.sol                                                 | 100.00% (36/36)   | 98.57% (69/70)   | 92.31% (12/13)   | 100.00% (8/8)    |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| src/ReasonCodes.sol                                                     | 100.00% (7/7)     | 100.00% (7/7)    | 100.00% (1/1)    | 100.00% (2/2)    |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| src/ServiceRegistry.sol                                                 | 100.00% (35/35)   | 98.33% (59/60)   | 93.33% (14/15)   | 100.00% (15/15)  |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| src/SupplierRegistry.sol                                                | 100.00% (57/57)   | 100.00% (86/86)  | 100.00% (17/17)  | 100.00% (19/19)  |
+|-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------|
+| Total                                                                   | 77.37% (441/570)  | 81.74% (582/712) | 73.57% (103/140) | 80.42% (115/143) |
+╰-------------------------------------------------------------------------+-------------------+------------------+------------------+------------------╯

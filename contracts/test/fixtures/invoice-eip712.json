@@ -1,0 +1,63 @@
+{
+  "domain": {
+    "name": "AgentCard Invoice",
+    "version": "1",
+    "chainId": 44005,
+    "verifyingContract": "0x1111111111111111111111111111111111111111"
+  },
+  "types": {
+    "Invoice": [
+      {
+        "name": "supplierId",
+        "type": "uint256"
+      },
+      {
+        "name": "payee",
+        "type": "address"
+      },
+      {
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "name": "payerVault",
+        "type": "address"
+      },
+      {
+        "name": "referenceHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "issuedAt",
+        "type": "uint64"
+      },
+      {
+        "name": "dueAt",
+        "type": "uint64"
+      },
+      {
+        "name": "documentHash",
+        "type": "bytes32"
+      }
+    ]
+  },
+  "primaryType": "Invoice",
+  "message": {
+    "supplierId": "7",
+    "payee": "0x2222222222222222222222222222222222222222",
+    "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "amount": "320000000",
+    "payerVault": "0x3333333333333333333333333333333333333333",
+    "referenceHash": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "issuedAt": "1794312000",
+    "dueAt": "1794398400",
+    "documentHash": "0x5555555555555555555555555555555555555555555555555555555555555555"
+  },
+  "signer": "0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7",
+  "digest": "0x7e04cc9ca153c65d3b25818c3322bc8d77065887732fb5672d3ec3fdd846e335",
+  "signature": "0xc0ac8a27f6cd109c8da9cb96c458ffca1ab4bc2e1c2a8e3d32fe97230648a8df6287073d84f29311f44e56107bf6226d6e8713d4d43ffdc52bc0733e612fac551b"
+}

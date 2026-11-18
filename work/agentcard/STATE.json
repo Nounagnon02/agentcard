@@ -1,0 +1,625 @@
+{
+  "project": "AgentCard",
+  "developmentStart": {
+    "date": "2026-11-16",
+    "source": "user_correction",
+    "recordedOn": "2026-11-21",
+    "decision": "D-035",
+    "verificationStatus": "declared_not_independently_verified",
+    "note": "L'utilisateur précise avoir commencé le 16 novembre et signale que Claude a inscrit le 10 novembre par erreur. Les horodatages techniques et dates des preuves sont conservés ; leur divergence avec cette déclaration reste à vérifier."
+  },
+  "phase": "build",
+  "cycle": 6,
+  "status": "READY_TO_RECORD",
+  "submissionStatus": "NOT_SUBMITTED",
+  "updatedAtUtc": "2026-11-27T18:30:00Z",
+  "buildWindow": {
+    "opensAtUtc": "2026-11-16T06:00:00Z",
+    "closesAtUtc": "2026-12-11T08:00:00Z",
+    "demoDayUtc": "2026-12-15T06:00:00Z"
+  },
+  "network": {
+    "name": "QDay Aevum Testnet",
+    "chainId": 44005,
+    "rpc": "https://rpc-test.qday.info",
+    "explorer": "https://explorer-test.qday.info",
+    "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "tUSD8Decimals": 6,
+    "verifiedAtUtc": "2026-11-10T10:45:00Z"
+  },
+  "git": {
+    "initialized": true,
+    "branch": "feature/agentcard-v1",
+    "base": "main (50107bd)",
+    "commitsOnBranch": "21 par l'orchestrateur à la demande de l'utilisateur (D-038) + bf7354f par l'utilisateur + commit de suivi du 21 nov.",
+    "remote": null,
+    "pushed": false,
+    "uncommitted": []
+  },
+  "toolchain": {
+    "foundry": "1.9.0",
+    "node": "24.16.0",
+    "pnpm": "11.13.1",
+    "docker": "29.1.3",
+    "codex": "0.166.0 (gpt-6-astra, xhigh)"
+  },
+  "testAddresses": {
+    "operator": "0x6ce6f6B8c62C2370D2730b1b19B406B325BF27bd",
+    "agent": "0x621B7CaFfE7773Dc7Cd6daB596F2a7f21954FF16",
+    "secretsFile": ".env (mode 600, ignoré par git)",
+    "faucetEligible": false,
+    "tQDAY": "≈0,9 sur l'opérateur après déploiements (27 nov.)",
+    "tUSD8": "≈3,76 sur l'opérateur après le scénario (27 nov.)"
+  },
+  "lots": {
+    "A": "done",
+    "B": "done_local (déploiement testnet en attente K-003)",
+    "C": "done_local",
+    "D": "done_local",
+    "E": "done_local",
+    "F": "in_progress (F1 fait ; F3-F7 bloqués par K-003 ou décision utilisateur)"
+  },
+  "tasks": [
+    {
+      "id": "A1",
+      "title": "Contrôle initial",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "A2",
+      "title": "Vérification réseau et kit",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "A3",
+      "title": "docs/spec-v1.md + matrice",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "A4",
+      "title": "docs/architecture.md v1.1",
+      "owner": "orchestrateur + ecc:architect",
+      "status": "done",
+      "dependsOn": [
+        "A3"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "docs/test-scenarios.md",
+      "owner": "orchestrateur + ecc:security-reviewer",
+      "status": "done",
+      "dependsOn": [
+        "A4"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Maquettes, mandat Codex, README",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": [
+        "A4"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Fichiers d'état",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "A8",
+      "title": "git init + premier commit",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": [
+        "A7"
+      ],
+      "evidence": "E-020"
+    },
+    {
+      "id": "A9",
+      "title": "Avance hors code sur B1 : Foundry, clés, .env.example, éligibilité faucet",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": [
+        "A8"
+      ],
+      "evidence": "E-019,E-021,E-022"
+    },
+    {
+      "id": "B1",
+      "title": "Squelette pnpm/foundry.toml + fonds de test",
+      "owner": "orchestrateur",
+      "status": "done_local",
+      "dependsOn": [
+        "A9"
+      ],
+      "notBeforeUtc": "2026-11-16T06:00:00Z"
+    },
+    {
+      "id": "B2",
+      "title": "AgentVault",
+      "owner": "codex",
+      "status": "done",
+      "dependsOn": [
+        "B1"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "SupplierRegistry + InvoiceRegistry",
+      "owner": "codex",
+      "status": "done",
+      "dependsOn": [
+        "B2"
+      ]
+    },
+    {
+      "id": "B4",
+      "title": "Tests Foundry, invariants, scénarios",
+      "owner": "codex",
+      "status": "done_local",
+      "dependsOn": [
+        "B3"
+      ]
+    },
+    {
+      "id": "B5",
+      "title": "Revue sécurité + tests adverses contrats",
+      "owner": "agent-revue",
+      "status": "done_local",
+      "dependsOn": [
+        "B4"
+      ]
+    },
+    {
+      "id": "B6",
+      "title": "Déploiement 44005 + paiement 320",
+      "owner": "codex+orchestrateur",
+      "status": "blocked K-003",
+      "dependsOn": [
+        "B5"
+      ],
+      "blockedBy": [
+        "K-003"
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Extraction et rapprochement",
+      "owner": "agent-backend",
+      "status": "done_local",
+      "dependsOn": [
+        "B1"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "SDK InvoicePay",
+      "owner": "agent-backend",
+      "status": "done_local",
+      "dependsOn": [
+        "B6"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Web : squelette + Fournisseur",
+      "owner": "agent-frontend",
+      "status": "done_local",
+      "dependsOn": [
+        "B1"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Web : Opérateur",
+      "owner": "agent-frontend",
+      "status": "done_local",
+      "dependsOn": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Boucle agent payeur",
+      "owner": "agent-backend",
+      "status": "done_local",
+      "dependsOn": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "Tests adverses InvoicePay",
+      "owner": "agent-revue",
+      "status": "done_local",
+      "dependsOn": [
+        "C5"
+      ]
+    },
+    {
+      "id": "C7",
+      "title": "Scénario S-01 sur testnet",
+      "owner": "orchestrateur",
+      "status": "blocked K-003 (lanceur prêt)",
+      "dependsOn": [
+        "C6"
+      ]
+    },
+    {
+      "id": "D1",
+      "title": "ServiceRegistry + payMetered",
+      "owner": "codex",
+      "status": "done_local",
+      "dependsOn": [
+        "B6"
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Passerelle MeterPay",
+      "owner": "agent-backend",
+      "status": "done_local",
+      "dependsOn": [
+        "D1"
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Redéploiement complet",
+      "owner": "codex+orchestrateur",
+      "status": "blocked K-003",
+      "dependsOn": [
+        "D1"
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "SDK MeterPay + cartes + npm pack",
+      "owner": "agent-backend",
+      "status": "done_local",
+      "dependsOn": [
+        "D2",
+        "D3"
+      ]
+    },
+    {
+      "id": "D5",
+      "title": "Exemple dix requêtes",
+      "owner": "agent-backend",
+      "status": "done_local",
+      "dependsOn": [
+        "D4"
+      ]
+    },
+    {
+      "id": "D6",
+      "title": "Tests adverses MeterPay",
+      "owner": "agent-revue",
+      "status": "done_local",
+      "dependsOn": [
+        "D5"
+      ]
+    },
+    {
+      "id": "D7",
+      "title": "Tableau de bord fournisseur d'API",
+      "owner": "agent-frontend",
+      "status": "done_local",
+      "dependsOn": [
+        "D3"
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "États, libellés, responsive",
+      "owner": "agent-frontend",
+      "status": "done_local",
+      "dependsOn": [
+        "C4"
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Lint, typecheck, build, CI",
+      "owner": "agent-backend",
+      "status": "done_local",
+      "dependsOn": [
+        "D5"
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Révocation testnet + tx forcée",
+      "owner": "agent-revue",
+      "status": "blocked K-003 (lanceur prêt)",
+      "dependsOn": [
+        "D3"
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Corrections des constats",
+      "owner": "par périmètre",
+      "status": "done_local",
+      "dependsOn": [
+        "E3",
+        "D6"
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Parcours navigateur réel",
+      "owner": "agent-revue",
+      "status": "done_local (FR+EN, mobile)",
+      "dependsOn": [
+        "E1",
+        "E4"
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "README reproductible",
+      "owner": "agent-doc",
+      "status": "done",
+      "dependsOn": [
+        "E4"
+      ],
+      "evidence": "E-041"
+    },
+    {
+      "id": "F2",
+      "title": "Docker compose",
+      "owner": "agent-backend",
+      "status": "done (revérifié E-053)",
+      "dependsOn": [
+        "E4"
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Démo web hébergée",
+      "owner": "agent-frontend",
+      "status": "blocked (démo hébergée : testnet requis, hébergeur non connecté)",
+      "dependsOn": [
+        "E5"
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Vérification explorer ou repli",
+      "owner": "codex",
+      "status": "blocked (déploiement requis ; repli documenté)",
+      "dependsOn": [
+        "D3"
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "Vidéo réelle 3-5 min",
+      "owner": "agent-doc+équipe",
+      "status": "pending",
+      "dependsOn": [
+        "E5",
+        "F3"
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "Dépôt public sans secrets",
+      "owner": "agent-revue",
+      "status": "in_progress (scan secrets OK ; décisions utilisateur : e-mail d’auteur, fichiers de travail)",
+      "dependsOn": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "Dossier DoraHacks",
+      "owner": "agent-doc",
+      "status": "draft (docs/submission.md, NOT_SUBMITTED)",
+      "dependsOn": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "spec-v1 V1-S08 : 3 codes ajoutés",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": [],
+      "evidence": "E-040"
+    },
+    {
+      "id": "G1",
+      "title": "Analyse critique + matrice des critères (docs/critical-review.md)",
+      "owner": "orchestrateur + agents",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "G2",
+      "title": "Interface bilingue EN par défaut (D-027)",
+      "owner": "orchestrateur + agents",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "G3",
+      "title": "Lanceur de scénario + runbook (D-028)",
+      "owner": "orchestrateur + agents",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "G4",
+      "title": "Images de factures (D-029)",
+      "owner": "orchestrateur + agents",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "G5",
+      "title": "Traçabilité docs/traceability.md + corrections G5 G6 G8 G10 G11",
+      "owner": "orchestrateur + agents",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "G6",
+      "title": "Relecture sécurité indépendante + correctifs (E-051)",
+      "owner": "orchestrateur + agents",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "G7",
+      "title": "Script vidéo anglais docs/demo/script-en.md",
+      "owner": "orchestrateur + agents",
+      "status": "done",
+      "dependsOn": [],
+      "evidence": "E-056"
+    },
+    {
+      "id": "G8",
+      "title": "Fournisseur Gemini + tests réels PDF/image (D-034)",
+      "owner": "orchestrateur",
+      "status": "done",
+      "dependsOn": [],
+      "evidence": "E-057"
+    }
+  ],
+  "activeAgents": [],
+  "blockers": [
+    {
+      "id": "K-001",
+      "type": "user_confirmation",
+      "description": "git init et premier commit",
+      "since": "2026-11-10T11:30:00Z",
+      "resolvedAt": "2026-11-10T12:12:00Z",
+      "resolution": "validé par l'utilisateur, commit 50107bd"
+    },
+    {
+      "id": "K-002",
+      "type": "calendar",
+      "description": "Aucun code avant le 2026-11-16 06:00 UTC (règle du concours)",
+      "since": "2026-11-10T09:42:00Z",
+      "resolvedAt": "2026-11-10T13:30:00Z",
+      "resolution": "Résolution enregistrée historiquement sous D-023 ; la mention de date de démarrage de D-023 est corrigée par la déclaration utilisateur D-035."
+    },
+    {
+      "id": "K-004",
+      "type": "user_confirmation",
+      "description": "Commit des mises à jour d'état et de .env.example (plan Git à valider)",
+      "since": "2026-11-10T12:30:00Z"
+    },
+    {
+      "id": "K-005",
+      "type": "info",
+      "description": "Ancienne mention d'un démarrage le 10 novembre contestée par l'utilisateur : date de démarrage renseignée au 16 novembre 2026 (D-035).",
+      "since": "2026-11-10T13:30:00Z",
+      "status": "superseded",
+      "supersededBy": "D-035",
+      "note": "La correction documentaire ne modifie pas les horodatages techniques ; voir K-008."
+    },
+    {
+      "id": "K-003",
+      "type": "external",
+      "description": "Fonds de test 44005 : 0 tQDAY / 0 tUSD8 sur les deux adresses ; faucet (5 tQDAY + 1 tUSD8 / 24 h) réservé aux adresses ayant un solde Ethereum mainnet, avec captcha. Besoin mesuré sur Anvil : ≈ 0,011 tQDAY de gas + 920,50 tUSD8 (nominal) ou 9,21 tUSD8 (réduit). Demande aux organisateurs à envoyer par l’utilisateur (texte dans HANDOFF.md).",
+      "since": "2026-11-10T12:22:00Z",
+      "evidence": "E-018,E-022,E-038,E-046,E-050"
+    },
+    {
+      "id": "K-007",
+      "type": "human",
+      "description": "Parcours avec un vrai wallet (MetaMask sur 44005) : action humaine, après déploiement",
+      "since": "2026-11-14T08:40:00Z"
+    },
+    {
+      "id": "K-008",
+      "type": "verification",
+      "description": "Vérifier la recevabilité et la chronologie : démarrage déclaré par l'utilisateur le 16 novembre 2026 (D-035), tandis que des entrées historiques portent des dates antérieures. La correction documentaire ne résout pas cette divergence et ne confirme pas la recevabilité.",
+      "since": "2026-11-13T15:30:00Z",
+      "evidence": "E-046,E-059"
+    },
+    {
+      "id": "K-006",
+      "type": "resolved",
+      "description": "Extraction IA réelle : prouvée avec Gemini (E-057). Chemin Claude non vérifié en réel (aucune clé Anthropic), testé avec API simulée",
+      "since": "2026-11-13T15:30:00Z",
+      "resolvedAt": "2026-11-21T06:00:00Z"
+    }
+  ],
+  "nextAction": "Équipe : tourner la vidéo (docs/demo/script.md section 0), la publier avec un lien sans connexion, compléter vidéo et équipe dans docs/submission.md, envoyer sur DoraHacks avant le 2026-12-11 08:00 UTC, puis passer submissionStatus à SUBMITTED.",
+  "statuses": {
+    "readyToRecord": true,
+    "deliveryReady": false,
+    "submitted": false,
+    "note": "Déployé et vérifié sur 44005, scénario 29/29 on-chain à ÷1000 (E-074, E-075). Vidéo : interface sur la pile locale (npm run demo:live) et transactions testnet à l'explorer (scripts vidéo, section 0). Restent : vidéo, équipe, envoi DoraHacks."
+  },
+  "sourceFingerprint": {
+    "value": "c6c7526d6f1eadfd",
+    "files": 159,
+    "atUtc": "2026-11-21T14:22:04Z",
+    "evidence": "E-065",
+    "method": "git ls-files hors docs/, work/, REPRISE.md, evidence/, trié ; sha256sum de chaque fichier puis sha256sum de la liste (16 premiers caractères)"
+  },
+  "lastVerification": {
+    "forge": "91/0/1 (EVM shanghai, E-073) ; T-C-71 PASS avec FORK_RPC (E-068)",
+    "vitest": "75/3 sans clé (21 nov. après-midi) ; 77/1 avec GEMINI_API_KEY (E-058)",
+    "typecheck": "ok",
+    "build": "ok",
+    "eslint": "ok",
+    "e2eSmoke": "problems: [] (FR + EN, 1280/390) après le nouveau design et les corrections (E-061 à E-064)",
+    "demoAnvil": "29/29 nominal (E-067, 27 nov.)",
+    "docker": "3 images, 4 conteneurs healthy",
+    "realLlm": "Gemini gemini-4-hydrogen : PDF et image réels OK, 3/3 (E-057)",
+    "liveBrowser": "facture piégée bloquée, exception bloc 26, paiement facture 600 bloc 27 sur Anvil (E-063)",
+    "forkT_C_71": "PASS sur fork 44005 bloc 4272658 (E-068)",
+    "testnet": "29/29 PASS sur 44005 à ÷1000 (E-075) ; 4 contrats vérifiés (E-074)"
+  },
+  "design": {
+    "mockup": "https://claude.ai/artifact/7eZJ4E9LzghVo3Ws67NRA6 (privé)",
+    "applied": true,
+    "decisions": [
+      "D-036",
+      "D-037"
+    ],
+    "evidence": [
+      "E-060",
+      "E-061",
+      "E-062",
+      "E-063",
+      "E-064"
+    ]
+  },
+  "decisionsRecent": [
+    "D-040",
+    "D-041",
+    "D-042"
+  ],
+  "deployment44005": {
+    "AgentVault": "0x346F4479946a61b64ce6A036f438015654C65ca6",
+    "SupplierRegistry": "0xA711F4c4aE61f87F61f6D01497d99feb22bCEFa8",
+    "InvoiceRegistry": "0x436FCf872987eBE6500274c04ED99C7bAD2a1DD7",
+    "ServiceRegistry": "0x9f0F8f6740cE710D426Ec01Dd9AA3B30380de74a",
+    "evmVersion": "shanghai",
+    "verifiedOnExplorer": true,
+    "scenario": "29/29 PASS, scale 0.001 (E-075)",
+    "abandoned": "0x75A1072901480476EA12327A13a836cEdF75d579 (cancun, MCOPY, E-072)"
+  }
+}

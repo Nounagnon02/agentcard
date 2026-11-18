@@ -1,0 +1,4 @@
+Supplier: ACME SARL (demo)
+Invoice: DEMO-44005-reduced-1000-R1-2026-11-27-0320
+Total: 0.32 tUSD8
+Payment address: 0x18Cd86932f4B16825B7E7073A7E63dE46d66930e

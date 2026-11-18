@@ -1,0 +1,33 @@
+{
+  "name": "@agentcard/sdk",
+  "version": "0.1.0",
+  "description": "AgentCard SDK: vault/card helpers, EIP-712 invoices, reason codes and the MeterPay 402 client (fetchWithAgentCard).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:mock-token": "node scripts/build-mock-token.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.38.0"
+  }
+}

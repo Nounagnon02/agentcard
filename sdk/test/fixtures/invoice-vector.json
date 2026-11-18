@@ -1,0 +1,18 @@
+{
+  "note": "Shared EIP-712 vector (T-K-01 / T-C-40). Domain: name \"AgentCard Invoice\", version \"1\".",
+  "chainId": 44005,
+  "invoiceRegistry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "invoice": {
+    "supplierId": "1",
+    "payee": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "amount": "320000000",
+    "payerVault": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "referenceHash": "0xae5c05cbcf519c82718c76f0df46d5f0842ae124ac650b97f3e6bb0924900bb8",
+    "issuedAt": "1794268800",
+    "dueAt": "1796860800",
+    "documentHash": "0x1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "reference": "INV-2026-001",
+  "invoiceId": "0xb55f8f3c9c5a2a53fcadb6a3696d53c4585a90c0f38be63b7b1a07fe34930d1e"
+}

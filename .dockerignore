@@ -1,0 +1,54 @@
+# Contexte de build Docker d'AgentCard : seul le code source et les manifestes npm entrent dans les images.
+
+# Secrets : jamais dans une image (les variables arrivent à l'exécution via env_file)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Dépendances et sorties de build (reconstruites dans les étapes de build)
+node_modules
+**/node_modules
+**/dist
+*.tsbuildinfo
+
+# Foundry (les images Node n'en ont pas besoin)
+contracts/out
+contracts/cache
+contracts/broadcast
+contracts/lib
+contracts/deployments
+
+# Données locales et état de travail
+artifacts
+work
+data
+**/data
+*.sqlite
+*.sqlite-*
+*.sqlite3
+**/journal.jsonl
+**/approvals.json
+**/rates-cache.json
+
+# Outillage, tests navigateur, VCS
+.git
+.github
+.vscode
+.idea
+playwright-report
+test-results
+coverage
+*.log
+*.tgz
+
+# Fichiers Docker eux-mêmes (évite d'invalider le cache à chaque modification)
+Dockerfile*
+docker-compose*.yml
+compose*.yml
+.dockerignore
+docs
