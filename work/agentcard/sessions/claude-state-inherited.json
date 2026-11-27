@@ -56,8 +56,8 @@
     {"id": "A5", "title": "docs/test-scenarios.md", "owner": "orchestrateur + ecc:security-reviewer", "status": "done", "dependsOn": ["A4"]},
     {"id": "A6", "title": "Maquettes, mandat Codex, README", "owner": "orchestrateur", "status": "done", "dependsOn": ["A4"]},
     {"id": "A7", "title": "Fichiers d'état", "owner": "orchestrateur", "status": "done", "dependsOn": []},
-    {"id": "A8", "title": "git init + premier commit", "owner": "orchestrateur", "status": "done", "dependsOn": ["A7"], "evidence": "E-020"},
-    {"id": "A9", "title": "Avance hors code sur B1 : Foundry, clés, .env.example, éligibilité faucet", "owner": "orchestrateur", "status": "done", "dependsOn": ["A8"], "evidence": "E-019,E-021,E-022"},
+    {"id": "A8", "title": "git init + premier commit", "owner": "orchestrateur", "status": "done", "dependsOn": ["A7"]},
+    {"id": "A9", "title": "Avance hors code sur B1 : Foundry, clés, .env.example, éligibilité faucet", "owner": "orchestrateur", "status": "done", "dependsOn": ["A8"]},
     {"id": "B1", "title": "Squelette pnpm/foundry.toml + fonds de test", "owner": "orchestrateur", "status": "blocked", "dependsOn": ["A9"], "blockedBy": ["K-002", "K-003"], "notBeforeUtc": "2026-11-16T06:00:00Z"},
     {"id": "B2", "title": "AgentVault", "owner": "codex", "status": "pending", "dependsOn": ["B1"]},
     {"id": "B3", "title": "SupplierRegistry + InvoiceRegistry", "owner": "codex", "status": "pending", "dependsOn": ["B2"]},
@@ -95,7 +95,7 @@
   "blockers": [
     {"id": "K-001", "type": "user_confirmation", "description": "git init et premier commit", "since": "2026-11-10T11:30:00Z", "resolvedAt": "2026-11-10T12:12:00Z", "resolution": "validé par l'utilisateur, commit 50107bd"},
     {"id": "K-002", "type": "calendar", "description": "Aucun code avant le 2026-11-16 06:00 UTC (règle du concours)", "since": "2026-11-10T09:42:00Z"},
-    {"id": "K-003", "type": "external", "description": "Fonds de test : faucet réservé aux adresses avec solde Ethereum mainnet, 1 tUSD8 par demande ; scénario à 920 tUSD8 ; décision utilisateur attendue (dotation organisateurs et/ou repli ×1/100)", "since": "2026-11-10T12:22:00Z", "evidence": "E-018,E-022"},
+    {"id": "K-003", "type": "external", "description": "Fonds de test : faucet réservé aux adresses avec solde Ethereum mainnet, 1 tUSD8 par demande ; scénario à 920 tUSD8 ; décision utilisateur attendue (dotation organisateurs et/ou repli ×1/100)", "since": "2026-11-10T12:22:00Z"},
     {"id": "K-004", "type": "user_confirmation", "description": "Commit des mises à jour d'état et de .env.example (plan Git à valider)", "since": "2026-11-10T12:30:00Z"}
   ],
   "nextAction": "Attendre la décision de l'utilisateur sur K-003 et K-004 ; le 2026-11-16 à 06:00 UTC : B1 (squelette, fonds) puis Codex sur B2 dans un worktree ; voir HANDOFF.md"

@@ -103,6 +103,6 @@ docker compose down -v       # supprime aussi la base SQLite, le cache et le jou
   `gateway/src/app.ts`). Pour une démo hébergée sur un autre domaine, renseigner `AGENT_CORS_ORIGINS` et
   `GATEWAY_CORS_ORIGINS` (listes séparées par des virgules).
 - Format des factures : `seed-anvil.mjs`, l'agent, le SDK et l'interface utilisent le même format JSON signé
-  `agentcard.invoice.v1` (corrigé, voir `work/agentcard/EVIDENCE.md` E-035).
+  `agentcard.invoice.v1` (voir les vérifications d'intégration dans `work/agentcard/EVIDENCE.md`, E-054).
 - L'API de l'agent signe avec la clé d'agent : elle est publiée sur `127.0.0.1` par défaut et ne doit pas être exposée
   publiquement sans contrôle d'accès.

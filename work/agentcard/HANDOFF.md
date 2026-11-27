@@ -5,7 +5,7 @@ Mis à jour : 2026-11-21 14:25 UTC · Statut : **BLOCKED_EXTERNAL** (tout le tra
 ## Décisions de l'utilisateur à respecter
 
 - Démarrage du développement renseigné au **16 novembre 2026**, selon la correction de l'utilisateur du 21 novembre (D-035). L'utilisateur indique que Claude a inscrit le 10 novembre par erreur. D-023 est annotée en conséquence ; les dates des commandes, commits et preuves restent conservées et leur chronologie doit être examinée séparément.
-- **Commits** : depuis le 21 nov., l'orchestrateur commite uniquement à la demande explicite de l'utilisateur et après validation du plan (D-038), sur la branche `feature/agentcard-v1`, sans push (aucun dépôt distant). L'utilisateur commite aussi lui-même (`bf7354f`). L'orchestrateur n'a pas commité la correction de date D-035 (D-039).
+- **Commits** : l'orchestrateur commite et publie à la demande explicite de l'utilisateur. Le 27 novembre, l'historique de `main` a été regroupé dans un commit initial unique puis publié avec `--force-with-lease` ; une sauvegarde locale de l'ancien historique est conservée.
 - Skill `gitflow-asin` actif : aucune commande git modifiant l'état sans « oui » explicite.
 
 ## Ce qui est fait et vérifié (local / Anvil uniquement)

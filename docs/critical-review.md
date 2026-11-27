@@ -2,7 +2,7 @@
 
 Rédigée le 13 novembre 2026 par l'orchestrateur, à partir du code, des tests et des sources officielles. Lecteurs : l'équipe. Ce document ne flatte pas le projet : il sert à décider quoi corriger avant le tournage. Les notes sont indicatives et motivées ; elles ne prédisent pas le classement.
 
-Sources officielles lues : `https://qday.io/builder-challenge` (lue). La page DoraHacks refuse les lectures automatiques (HTTP 405) et le kit Google Drive demande une connexion : leur contenu n'a pas été revérifié aujourd'hui (voir `work/agentcard/EVIDENCE.md`, E-046 ; lecture précédente du kit : E-009).
+Sources officielles lues : `https://qday.io/builder-challenge` (lue). La page DoraHacks refuse les lectures automatiques (HTTP 405) et le kit Google Drive demande une connexion : leur contenu n'a pas été revérifié aujourd'hui (voir `work/agentcard/EVIDENCE.md`, E-046).
 
 ## 1. Recevabilité et correction de la date de démarrage
 

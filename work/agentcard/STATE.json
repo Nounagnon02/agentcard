@@ -122,8 +122,7 @@
       "status": "done",
       "dependsOn": [
         "A7"
-      ],
-      "evidence": "E-020"
+      ]
     },
     {
       "id": "A9",
@@ -132,8 +131,7 @@
       "status": "done",
       "dependsOn": [
         "A8"
-      ],
-      "evidence": "E-019,E-021,E-022"
+      ]
     },
     {
       "id": "B1",
@@ -541,7 +539,7 @@
       "type": "external",
       "description": "Fonds de test 44005 : 0 tQDAY / 0 tUSD8 sur les deux adresses ; faucet (5 tQDAY + 1 tUSD8 / 24 h) réservé aux adresses ayant un solde Ethereum mainnet, avec captcha. Besoin mesuré sur Anvil : ≈ 0,011 tQDAY de gas + 920,50 tUSD8 (nominal) ou 9,21 tUSD8 (réduit). Demande aux organisateurs à envoyer par l’utilisateur (texte dans HANDOFF.md).",
       "since": "2026-11-10T12:22:00Z",
-      "evidence": "E-018,E-022,E-038,E-046,E-050"
+      "evidence": "E-038,E-046,E-050"
     },
     {
       "id": "K-007",

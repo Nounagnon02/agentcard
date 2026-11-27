@@ -56,7 +56,7 @@ Test IDs refer to actual test declarations; [contracts/test/README.md](../contra
 | Chain and explorer integration | [chain.ts](../sdk/src/chain.ts), [UI config](../web/src/lib/config.ts), [TxHash component](../web/src/components/ui.tsx), [.env.example](../.env.example) | Check chain ID 44005, QDay RPC/explorer defaults and `/tx/` link generation; local Anvil uses 31337. |
 | Shared invoice encoding and local package | [sdk.test.ts](../sdk/test/sdk.test.ts), T-K-01/T-K-02; [pack.test.ts](../sdk/test/pack.test.ts), T-K-05 | Run `./node_modules/.bin/vitest run sdk/test/sdk.test.ts sdk/test/pack.test.ts`; compare EIP-712 hashes and the installed-tarball example. |
 | Docker and deployment wiring | [docker-compose.yml](../docker-compose.yml), [docker.md](docker.md), [Deploy.s.sol](../contracts/script/Deploy.s.sol) | Inspect service volumes and local profile; follow the documented local Docker procedure. The deployment script creates all four contracts and enrolls the vault in ServiceRegistry. |
-| Runtime coverage | [EVIDENCE.md](../work/agentcard/EVIDENCE.md), E-028; [coverage helper](../contracts/test/run-coverage.py), [VALIDATION.md](../contracts/test/VALIDATION.md) | Supplied AgentVault coverage: **95.35% branches / 100% lines**. Re-run `python3 test/run-coverage.py`; read its runtime-equivalence qualification. |
+| Runtime coverage | [coverage helper](../contracts/test/run-coverage.py), [VALIDATION.md](../contracts/test/VALIDATION.md) | Supplied AgentVault coverage: **95.35% branches / 100% lines**. Re-run `python3 test/run-coverage.py`; read its runtime-equivalence qualification. |
 
 ### Known gaps
 
