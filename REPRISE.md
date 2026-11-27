@@ -4,7 +4,7 @@ Mis à jour : 27 novembre 2026, 21:25 UTC. Statut : **READY_TO_SUBMIT** — cont
 
 ## 1. Le projet en bref
 
-- **Hackathon** : QDay Aevum Builder Challenge #1 (DoraHacks, https://dorahacks.io/hackathon/qday/detail). Clôture le **11 décembre 2026 à 08:00 UTC**. Équipe de 4.
+- **Hackathon** : QDay Aevum Builder Challenge #1 (DoraHacks, https://dorahacks.io/hackathon/qday/detail). Clôture le **11 décembre 2026 à 08:00 UTC**. Équipe : une seule personne.
 - **Idée** : AgentCard, une carte de paiement à règles pour agents IA. Un coffre (`AgentVault`) détient les tUSD8 et applique on-chain plafond par transaction, plafond journalier UTC, bénéficiaires autorisés après délai, expiration et révocation. La clé de l'agent ne peut appeler que `payInvoice` et `payMetered`.
 - **Deux cas d'usage** : InvoicePay (factures signées EIP-712 par le fournisseur, anti-fraude au changement d'adresse) et MeterPay (API payée à la requête, passerelle HTTP 402).
 - **Réseau** : QDay Aevum Testnet, chain ID 44005, RPC `https://rpc-test.qday.info`, explorer `https://explorer-test.qday.info`, tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (6 décimales).

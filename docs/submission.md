@@ -1,6 +1,6 @@
 # AgentCard — DoraHacks submission draft
 
-Status: **NOT_SUBMITTED**. This file is a draft. A team member submits it on DoraHacks. The remaining `TO BE FILLED` value (team) is filled by the team before sending.
+Status: **NOT_SUBMITTED**. This file is a draft. The project owner (solo builder) submits it on DoraHacks.
 
 ## Form fields
 
@@ -16,7 +16,7 @@ Status: **NOT_SUBMITTED**. This file is a draft. A team member submits it on Dor
 | Network | QDay Aevum Testnet, chain ID 44005: deployed, verified, full scenario 29/29 PASS on chain at scale ÷1000 |
 | Deployed contracts (verified) | AgentVault `0x346F4479946a61b64ce6A036f438015654C65ca6` · SupplierRegistry `0xA711F4c4aE61f87F61f6D01497d99feb22bCEFa8` · InvoiceRegistry `0x436FCf872987eBE6500274c04ED99C7bAD2a1DD7` · ServiceRegistry `0x9f0F8f6740cE710D426Ec01Dd9AA3B30380de74a` |
 | Token | tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals) |
-| Team | TO BE FILLED (4 members, names and DoraHacks handles) |
+| Team | Solo builder (1 member) |
 | License | MIT |
 
 ## Description (paste into the BUIDL page)
@@ -55,6 +55,6 @@ Status: **NOT_SUBMITTED**. This file is a draft. A team member submits it on Dor
 - [x] Repository public, opens without login, secret scan passed on the final history
 - [x] Contracts deployed on 44005 and verified on the explorer; on-chain scenario 29/29 PASS
 - [x] README addresses and hashes filled from the evidence report
-- [ ] Video 3 to 5 minutes, real recording, link opens without login
-- [ ] All team members registered on DoraHacks
-- [ ] Submission sent by a team member before 2026-12-11 08:00 UTC; confirmation captured, then status set to `SUBMITTED` in `work/agentcard/STATE.json`
+- [x] Video 3 to 5 minutes, real recording, link opens without login (https://youtu.be/sDrZwUPJf0c)
+- [ ] Solo builder registered on DoraHacks
+- [ ] Submission sent before 2026-12-11 08:00 UTC; confirmation captured, then status set to `SUBMITTED` in `work/agentcard/STATE.json`
