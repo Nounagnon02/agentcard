@@ -145,13 +145,13 @@ Test IDs refer to actual test declarations; [contracts/test/README.md](../contra
 | --- | --- | --- |
 | Exact reference sequence | [Scenarios.t.sol](../contracts/test/Scenarios.t.sol), S-01–S-06; [test-scenarios.md](test-scenarios.md) | Run `forge test --match-path test/Scenarios.t.sol`; compare values and refusal reasons with the scenario table. |
 | Ten paid requests, eleventh refused | [meterpay-ten-calls.ts](../examples/meterpay-ten-calls.ts); [pack.test.ts](../sdk/test/pack.test.ts), T-K-05 | Run `./node_modules/.bin/vitest run sdk/test/pack.test.ts`; the installed example prints ten payment hashes and a refusal without a hash. |
-| Full scenario, contract-level refusals | [run-scenario.mjs](../scripts/demo/run-scenario.mjs), [runbook.md](demo/runbook.md); `npm run demo:anvil`, `npm run demo:anvil:reduced` | Supplied result: **29/29 steps PASS** at both scales, **5 forced transactions mined and reverted** (agent key: over cap, `withdraw`, altered invoices, after revocation), MeterPay replay and gateway restart without a second payment. Local Anvil only; the same command produces testnet evidence once funded. |
+| Full scenario, contract-level refusals | [run-scenario.mjs](../scripts/demo/run-scenario.mjs), [runbook.md](demo/runbook.md); `npm run demo:anvil`, `npm run demo:anvil:reduced` | Supplied result: **29/29 steps PASS** at both scales, **5 forced transactions mined and reverted** (agent key: over cap, `withdraw`, altered invoices, after revocation), MeterPay replay and gateway restart without a second payment. Also run on QDay Aevum testnet 44005 at scale ÷1000: **29/29 PASS**, report in [evidence/44005/reduced-1000/evidence.md](../evidence/44005/reduced-1000/evidence.md). |
 | Connected local screens | [smoke.sh](../e2e/smoke.sh), [browser.mjs](../e2e/browser.mjs), [meter.mjs](../e2e/meter.mjs); `bash e2e/smoke.sh` | Supplied result: **exit 0**, **`"problems": []`**, paid MeterPay request **HTTP 200**, unpaid request **402**. Inspect the agent, operator and MeterPay screens. |
 | Presenter walkthrough | [docs/demo/script.md](demo/script.md) | Follow the screen sequence and distinguish pending testnet evidence from local demonstrations. |
 
 ### Known gaps
 
-- Hosted demo, video and all public-chain receipts are pending; see the final tables.
+- No hosted demo: run `npm run demo:live` locally. Demo video: https://youtu.be/sDrZwUPJf0c. Public-chain receipts: [evidence/44005/reduced-1000/evidence.md](../evidence/44005/reduced-1000/evidence.md).
 - The smoke seeds local state, generates screenshots locally and creates/removes the web's local environment file; use a disposable checkout. It does not exercise every wallet action.
 - For S-05, the supplier signer cancels its pending payee change; the vault operator removes supplier authorization. [contracts/test/README.md](../contracts/test/README.md) documents this distinction.
 
@@ -171,7 +171,7 @@ Test IDs refer to actual test declarations; [contracts/test/README.md](../contra
 
 ### Known gaps
 
-- Public deployment records and hosted/video links remain incomplete; SDK npm publication is deferred in [spec-v1.md](spec-v1.md) §7.
+- No hosted demo (video: https://youtu.be/sDrZwUPJf0c); SDK npm publication is deferred in [spec-v1.md](spec-v1.md) §7.
 - Older validation totals in `work/agentcard/EVIDENCE.md` reflect earlier states; use the supplied snapshot above.
 
 ## On-chain evidence

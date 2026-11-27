@@ -52,7 +52,7 @@ It is a purpose-built integration of known patterns, not a new primitive. The co
 | Other evidence | fork test T-C-71 against the real tUSD8: [`evidence/44005/fork-tc71.txt`](evidence/44005/fork-tc71.txt); full scenario at nominal scale on Anvil: [`evidence/31337/nominal/evidence.md`](evidence/31337/nominal/evidence.md) |
 | Run it yourself | `npm run demo:live` (full local stack with the web UI at http://127.0.0.1:5173), `npm run demo:anvil` (scripted scenario), or the testnet procedure in the [runbook](docs/demo/runbook.md) section 4 |
 | Hosted demo | none |
-| Video (3 to 5 minutes) | TO BE FILLED |
+| Video (3 to 5 minutes) | https://youtu.be/sDrZwUPJf0c (3 min 08, synthetic voice-over) |
 
 ## Architecture
 

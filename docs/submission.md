@@ -1,6 +1,6 @@
 # AgentCard — DoraHacks submission draft
 
-Status: **NOT_SUBMITTED**. This file is a draft. A team member submits it on DoraHacks. The remaining `TO BE FILLED` values (video, team) are filled by the team before sending.
+Status: **NOT_SUBMITTED**. This file is a draft. A team member submits it on DoraHacks. The remaining `TO BE FILLED` value (team) is filled by the team before sending.
 
 ## Form fields
 
@@ -12,7 +12,7 @@ Status: **NOT_SUBMITTED**. This file is a draft. A team member submits it on Dor
 | Tracks | Invoice Payments; Confirmation of Payee |
 | Public repository | https://github.com/Nounagnon02/agentcard |
 | Hosted demo | None. Run locally: `npm install`, then `npm run demo:live` and open http://127.0.0.1:5173 |
-| Demo video (3 to 5 min, viewable without login) | TO BE FILLED |
+| Demo video (3 to 5 min, viewable without login) | https://youtu.be/sDrZwUPJf0c (public, 3 min 08) |
 | Network | QDay Aevum Testnet, chain ID 44005: deployed, verified, full scenario 29/29 PASS on chain at scale ÷1000 |
 | Deployed contracts (verified) | AgentVault `0x346F4479946a61b64ce6A036f438015654C65ca6` · SupplierRegistry `0xA711F4c4aE61f87F61f6D01497d99feb22bCEFa8` · InvoiceRegistry `0x436FCf872987eBE6500274c04ED99C7bAD2a1DD7` · ServiceRegistry `0x9f0F8f6740cE710D426Ec01Dd9AA3B30380de74a` |
 | Token | tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals) |
