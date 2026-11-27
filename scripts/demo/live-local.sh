@@ -38,6 +38,8 @@ VAULT=$(get VITE_VAULT_ADDRESS); SVC=$(get VITE_SERVICE_REGISTRY); TOKEN=$(get V
 # Anvil dev account 1 (public test mnemonic): the agent key. Kept in a variable, never printed.
 KEY=$(cd "$R" && node --input-type=module -e "import { mnemonicToAccount } from 'viem/accounts'; import { toHex } from 'viem'; process.stdout.write(toHex(mnemonicToAccount('test test test test test test test test test test test junk', { addressIndex: 1 }).getHdKey().privateKey))")
 envval() { grep "^$1=" "$R/.env" 2>/dev/null | cut -d= -f2-; }
+# DEMO_NO_LLM=1: no model key is passed, the agent uses its deterministic extractor (shown as such in the UI).
+if [ -n "${DEMO_NO_LLM:-}" ]; then envval() { :; }; fi
 
 (cd "$R/agent" && GEMINI_API_KEY="$(envval GEMINI_API_KEY)" ANTHROPIC_API_KEY="$(envval ANTHROPIC_API_KEY)" AEVUM_RPC_URL=http://127.0.0.1:8545 CHAIN_ID=31337 AGENT_PRIVATE_KEY="$KEY" AGENT_VAULT_ADDRESS="$VAULT" AGENT_CARD_ID=1 AGENT_DATA_DIR="$W/agent" AGENT_PORT=8403 exec node --import tsx src/cli.ts serve > "$W/agent.log" 2>&1) & PIDS+=($!)
 (cd "$R/gateway" && AEVUM_RPC_URL=http://127.0.0.1:8545 CHAIN_ID=31337 SERVICE_REGISTRY_ADDRESS="$SVC" TUSD8_ADDRESS="$TOKEN" GATEWAY_SERVICE_ID=1 GATEWAY_DB_PATH="$W/gw/meterpay.sqlite" GATEWAY_RATES_CACHE_PATH="$W/gw/rates.json" GATEWAY_PORT=8402 exec node --import tsx src/main.ts > "$W/gateway.log" 2>&1) & PIDS+=($!)
