@@ -1,6 +1,6 @@
 # AgentCard — Reprise du projet
 
-Mis à jour : 21 novembre 2026, 14:25 UTC. Statut : **BLOCKED_EXTERNAL** — tout le travail réalisable sans accès externe est fait et vérifié ; `READY_TO_RECORD` non atteint. Ce fichier résume où en est le projet et donne le prompt à coller dans une nouvelle session Claude Code pour continuer.
+Mis à jour : 27 novembre 2026, 21:25 UTC. Statut : **READY_TO_SUBMIT** — contrats déployés et vérifiés sur 44005, scénario 29/29 on-chain, vidéo publiée. Il reste l'équipe et l'envoi DoraHacks. Ce fichier résume où en est le projet et donne le prompt à coller dans une nouvelle session Claude Code pour continuer.
 
 ## 1. Le projet en bref
 
@@ -29,6 +29,8 @@ Mis à jour : 21 novembre 2026, 14:25 UTC. Statut : **BLOCKED_EXTERNAL** — tou
 Fait le 14 novembre (mandat `docs/mandates/claude-fabel-5.2-finalisation.md`) : analyse critique et matrice des critères (`docs/critical-review.md`), interface bilingue anglais par défaut, lanceur de scénario et runbook (`scripts/demo/`, `docs/demo/runbook.md`), factures image, corrections issues de la traçabilité et de la relecture sécurité, script vidéo anglais (`docs/demo/script-en.md`), Docker revérifié. Instantané vérifié : empreinte `739928245ee1ea7a` (E-054). Détails : `work/agentcard/HANDOFF.md`.
 
 Fait le 21 novembre après-midi : maquette Claude Design (privée, `https://claude.ai/artifact/7eZJ4E9LzghVo3Ws67NRA6`), nouveau design appliqué à l'interface web (bandeau « Vault rule », bandes de décision avec sceau, cartes colorées, carte d'approbation, écrans téléphone, affichage « Paid » après paiement), test en direct dans le navigateur (facture piégée bloquée, facture 600 approuvée puis payée sur Anvil) avec trois défauts corrigés. Tout est vert : typecheck, lint, build, Vitest, `e2e/smoke.sh` `problems: []` (E-060 à E-065). Commits sur la branche `feature/agentcard-v1`, sans push.
+
+Fait le 27 novembre (nuit) : vidéo de démo publiée, https://youtu.be/sDrZwUPJf0c (E-076, E-077, D-043).
 
 Fait le 27 novembre (soir) : contrats déployés et vérifiés sur 44005 (EVM shanghai, le testnet rejette MCOPY), scénario complet 29/29 PASS on-chain à l'échelle ÷1000 (E-070 à E-075). Il ne reste que la vidéo, l'équipe et l'envoi DoraHacks.
 

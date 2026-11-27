@@ -24,6 +24,12 @@ Mis à jour : 2026-11-21 14:25 UTC · Statut : **BLOCKED_EXTERNAL** (tout le tra
 | Parcours bout en bout | `e2e/smoke.sh` | `problems: []` |
 | Global | — | `npm run typecheck`, `npm run build`, `eslint .` OK ; `vitest run` 67 réussis, 1 ignoré (appel LLM réel, nécessite `ANTHROPIC_API_KEY`) |
 
+## Session du 27 nov (nuit) : vidéo publiée
+
+- Vidéo de démo 3 min 08 : https://youtu.be/sDrZwUPJf0c (publique, vérifiée sans connexion, E-076, E-077, D-043). Voix edge-tts, Gemini sans crédits.
+- `DEMO_NO_LLM=1 npm run demo:live` : pile locale sans clé de modèle.
+- Reste à l'équipe : membres dans `docs/submission.md`, envoi DoraHacks avant le 2026-12-11 08:00 UTC, présence à la démo en direct du 15 déc 06:00 UTC si finaliste.
+
 ## Session du 27 nov (soir) : déployé et joué sur le testnet 44005
 
 - `/faucet` Discord : 1 tQDAY et 5 tUSD8 (E-070) ; gas redistribué (E-071).

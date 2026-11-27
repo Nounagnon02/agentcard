@@ -10,9 +10,9 @@
   },
   "phase": "build",
   "cycle": 6,
-  "status": "READY_TO_RECORD",
+  "status": "READY_TO_SUBMIT",
   "submissionStatus": "NOT_SUBMITTED",
-  "updatedAtUtc": "2026-11-27T18:30:00Z",
+  "updatedAtUtc": "2026-11-27T21:23:00Z",
   "buildWindow": {
     "opensAtUtc": "2026-11-16T06:00:00Z",
     "closesAtUtc": "2026-12-11T08:00:00Z",
@@ -621,5 +621,15 @@
     "verifiedOnExplorer": true,
     "scenario": "29/29 PASS, scale 0.001 (E-075)",
     "abandoned": "0x75A1072901480476EA12327A13a836cEdF75d579 (cancun, MCOPY, E-072)"
+  },
+  "demoVideo": {
+    "url": "https://youtu.be/sDrZwUPJf0c",
+    "visibility": "public",
+    "durationSeconds": 188,
+    "evidence": [
+      "E-076",
+      "E-077"
+    ],
+    "decision": "D-043"
   }
 }
